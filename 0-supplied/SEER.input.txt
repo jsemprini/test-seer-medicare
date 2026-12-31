@@ -1,0 +1,638 @@
+/* Published: 4/14/2025 */
+
+/***************   IMPORTANT PROGRAMMING NOTES   ***********************/
+/* If you are using PC SAS to read in these files you will have to     */
+/* un-zip the files first and use the un-zipped filename statement,    */
+/* rather than using the zipped files and statement.                   */
+/***********************************************************************/
+
+*filename SEER_in '/directory/SEER.cancer.txt';                   /* reading in an un-zipped file */
+*filename SEER_in pipe 'gunzip -c /directory/SEER.*.cancer.txt.gz'; /* reading in a zipped file */
+
+options nocenter validvarname=upcase;
+
+data SEER_in;
+  infile SEER_in lrecl=829 missover pad;
+  input
+      @001 patient_id                        $char15. /* Patient ID (for either Cancer or Non-Cancer Patients) */
+      @016 SEER_registry                     $char2. /*Registry*/
+      @018 SEERregistrywithCAandGAaswholes   $char2. /*Registry with CA and GA as whole states*/
+      @020 Louisiana20051stvs2ndhalfofyear   $char1. /*Louisiana 2005 1st vs 2nd half of the year*/
+      @021 Marital_status_at_diagnosis       $char1. /*Marital Status               (Not available for NY, MA, ID, IL, and TX)*/
+      @022 Race_ethnicity                    $char2. /*Race ethnicity*/
+      @024 sex                               $char1. /*Sex*/
+      @028 agerecodewithsingle_ages_and_90   $char2. /*Age recode with single ages and 90+*/
+      @030 agerecodewithsingle_ages_and_85   $char2. /*Age recode with single ages and 85+*/
+      @032 agerecodewith1_year_olds_and_90   $char2. /*Age recode with 1 < year olds and 90+*/
+      @034 Sequence_number                   $char2. /*Sequence Number*/
+      @036 Month_of_diagnosis                $char2. /*Month of Diagnosis, Not month diagnosis recode*/
+      @038 Year_of_diagnosis                 $char4. /*Year of Diagnosis*/
+      @042 Year_of_follow_up_recode          $char4. /*Year of Follow-up Recode (Not available for MA and IL)*/
+      @046 Year_of_death_recode              $char4. /*Year of Death Recode  (Not available for MA and IL)*/
+      @050 Coc_Accredited_Flag_2018          $char1. /*Coc Accredited Flag 2018+*/
+      @051 Month_of_diagnosis_recode         $char2. /*Month of Diagnosis Recode*/
+      @053 Primary_Site                      $char4. /*Primary Site*/
+      @057 Laterality                        $char1. /*Laterality*/
+      @058 Histologic_Type_ICD_O_3           $char4. /*Histologic type ICD-0-3*/
+      @062 Behavior_code_ICD_O_3             $char1. /*Behavior code ICD-0-3*/
+      @063 Schema_ID_2018                    $char5. /*Schema ID (2018+)*/
+      @068 Grade_Clinical_2018               $char1. /*Grade Clinical (2018+)*/
+      @069 Grade_Pathological_2018           $char1. /*Grade Pathological (2018+)*/
+      @070 Grade_Recode_thru_2017            $char1. /*Grade Recode (thru 2017)*/
+      @071 Derived_Summary_Grade_2018_2018   $char1. /*Derived Summary Grade 2018 (2018+)*/
+      
+      @075 Diagnostic_Confirmation           $char1. /*Diagnostic Confirmation*/
+      @076 Type_of_Reporting_Source          $char1. /*Type of Reporting Source*/
+      @077 EOD_10_size_1988_2003             $char3. /*EOD 10 - SIZE (1998-2003)                 (Not available for NY, MA, ID, IL, and TX)*/
+      @080 EOD_10_extent_1988_2003           $char2. /*EOD 10 - EXTENT (1998-2003)               (Not available for NY, MA, ID, IL, and TX)*/
+      @082 EOD10Prostatepath_ext_1995_2003   $char2. /*EOD 10 - Prostate path ext (1995-2003)    (Not available for NY, MA, ID, IL, and TX)*/
+      @084 EOD_10_nodes_1988_2003            $char1. /*EOD 10 - Nodes (1995-2003)                (Not available for NY, MA, ID, IL, and TX)*/
+      @085 Regional_nodes_positive_1988      $char2. /*EOD 10 - Regional Nodes positive (1988+)  (Not available for NY, MA, ID, IL, and TX)*/
+      @087 Regional_nodes_examined_1988      $char2. /*EOD 10 - Regional Nodes examined (1988+)  (Not available for NY, MA, ID, IL, and TX)*/
+      @089 Expanded_EOD_1_CP53_1973_1982     $char1. /*EOD - expanded 1-13                       (Not available for NY, MA, ID, IL, and TX)*/
+      @090 Expanded_EOD_2_CP54_1973_1982     $char1.
+      @091 Expanded_EOD_3_CP55_1973_1982     $char1.
+      @092 Expanded_EOD_4_CP56_1973_1982     $char1.
+      @093 Expanded_EOD_5_CP57_1973_1982     $char1.
+      @094 Expanded_EOD_6_CP58_1973_1982     $char1.
+      @095 Expanded_EOD_7_CP59_1973_1982     $char1.
+      @096 Expanded_EOD_8_CP60_1973_1982     $char1.
+      @097 Expanded_EOD_9_CP61_1973_1982     $char1.
+      @098 Expanded_EOD_10_CP62_1973_1982    $char1.
+      @099 Expanded_EOD_11_CP63_1973_1982    $char1.
+      @100 Expanded_EOD_12_CP64_1973_1982    $char1.
+      @101 Expanded_EOD_13_CP65_1973_1982    $char1.
+      @106 EOD_4_size_1983_1987              $char2. /*EOD 4 - Size (1983-1987)       (Not available for NY, MA, ID, IL, and TX)  */
+      @108 EOD_4_extent_1983_1987            $char1. /*EOD 4 - Extent (1983-1987)     (Not available for NY, MA, ID, IL, and TX)  */
+      @109 EOD_4_nodes_1983_1987             $char1. /*EOD 4 - Nodes (1983-1987)      (Not available for NY, MA, ID, IL, and TX)  */
+      @110 Coding_system_EOD_1973_2003       $char1. /*EOD Coding System (1973-2003)  (Not available for NY, MA, ID, IL, and TX)  */
+      @111 Tumor_marker_1_1990_2003          $char1. /*Tumor marker 1 (1990-2003)     (Not available for NY, MA, ID, IL, and TX)  */
+      @112 Tumor_marker_2_1990_2003          $char1. /*Tumor marker 2 (1990-2003)     (Not available for NY, MA, ID, IL, and TX)  */
+      @113 Tumor_marker_3_1998_2003          $char1. /*Tumor marker 3 (1998-2003      (Not available for NY, MA, ID, IL, and TX)  */
+      @114 CS_tumor_size_2004_2015           $char3. /*CS Tumor size (2004-2015)      (Not available for NY, MA, ID, IL, and TX)  */
+      @117 CS_extension_2004_2015            $char3. /*CS extension (2004-2015)       (Not available for NY, MA, ID, IL, and TX)  */
+      @120 CS_lymph_nodes_2004_2015          $char3. /*CS Lymph nodes (2004-2015)     (Not available for NY, MA, ID, IL, and TX)  */
+      @123 CS_mets_at_dx_2004_2015           $char2. /*CS Mets at dx (2004-2015)      (Not available for NY, MA, ID, IL, and TX)  */
+      @125 CSsitespecificfactor120042017va   $char3. /*CS Site-specific factor 1(2004-2017 varying by schema)   (Not available for NY, MA, ID, IL, and TX)*/
+      @128 CSsitespecificfactor220042017va   $char3. /*CS Site-specific factor 2(2004-2017 varying by schema)   (Not available for NY, MA, ID, IL, and TX)*/
+      @131 CSsitespecificfactor320042017va   $char3. /*CS Site-specific factor 3(2004-2017 varying by schema)   (Not available for NY, MA, ID, IL, and TX)*/
+      @134 CSsitespecificfactor420042017va   $char3. /*CS Site-specific factor 4(2004-2017 varying by schema)   (Not available for NY, MA, ID, IL, and TX)*/
+      @137 CSsitespecificfactor520042017va   $char3. /*CS Site-specific factor 5(2004-2017 varying by schema)   (Not available for NY, MA, ID, IL, and TX)*/
+      @140 CSsitespecificfactor620042017va   $char3. /*CS Site-specific factor 6(2004-2017 varying by schema)   (Not available for NY, MA, ID, IL, and TX)*/
+      @143 CSsitespecificfactor720042017va   $char3. /*CS Site-specific factor 7(2004-2017 varying by schema)   (Not available for NY, MA, ID, IL, and TX)*/
+      @146 CSsitespecificfactor820042017va   $char3. /*CS Site-specific factor 8(2004-2017 varying by schema)   (Not available for NY, MA, ID, IL, and TX)*/
+      @149 CSsitespecificfactor920042017va   $char3. /*CS Site-specific factor 9(2004-2017 varying by schema)   (Not available for NY, MA, ID, IL, and TX)*/
+      @152 CSsitespecificfactor1020042017v   $char3. /*CS Site-specific factor 10(2004-2017 varying by schema)  (Not available for NY, MA, ID, IL, and TX)*/
+      @155 CSsitespecificfactor1120042017v   $char3. /*CS Site-specific factor 11(2004-2017 varying by schema)  (Not available for NY, MA, ID, IL, and TX)*/
+      @158 CSsitespecificfactor1220042017v   $char3. /*CS Site-specific factor 12(2004-2017 varying by schema)  (Not available for NY, MA, ID, IL, and TX)*/
+      @161 CSsitespecificfactor1320042017v   $char3. /*CS Site-specific factor 13(2004-2017 varying by schema)  (Not available for NY, MA, ID, IL, and TX)*/
+      @164 CSsitespecificfactor1520042017v   $char3. /*CS Site-specific factor 15(2004-2017 varying by schema)  (Not available for NY, MA, ID, IL, and TX)*/
+      @167 CSsitespecificfactor1620042017v   $char3. /*CS Site-specific factor 16(2004-2017 varying by schema)  (Not available for NY, MA, ID, IL, and TX)*/
+      @170 CSsitespecificfactor2520042017v   $char3. /*CS Site-specific factor 25(2004-2017 varying by schema)  (Not available for NY, MA, ID, IL, and TX)*/
+      @173 Derived_AJCC_T_6th_ed_2004_2015   $char2. /*Derived AJCC T 6th ed (2004-2015)           (Not available for NY, MA, ID, IL, and TX)*/
+      @175 Derived_AJCC_N_6th_ed_2004_2015   $char2. /*Derived AJCC N 6th ed (2004-2015)           (Not available for NY, MA, ID, IL, and TX)*/
+      @177 Derived_AJCC_M_6th_ed_2004_2015   $char2. /*Derived AJCC M 6th ed (2004-2015)           (Not available for NY, MA, ID, IL, and TX)*/
+      @179 DerivedAJCCStageGroup6thed20042   $char2. /*Derived AJCC STAGE Group 6th ed (2004-2015) (Not available for NY, MA, ID, IL, and TX)*/
+      @181 SEERcombinedSummaryStage2000200   $char1. /*SEER Combined Summary Stage 2000 (2004-2017) */
+      @182 Combined_Summary_Stage_2004       $char1. /*Combined Summary Stage 2000 (2004+) */
+      @183 CSversioninputoriginal2004_2015   $char6. /*CS Version Input (2004-2015)                          (Not available for NY, MA, ID, IL, and TX)*/
+      @189 CS_version_derived_2004_2015      $char6. /*CS Version Derived (2004-2015)                        (Not available for NY, MA, ID, IL, and TX)*/
+      @195 CSversioninputcurrent_2004_2015   $char6. /*CS Version Current (2004-2015)                        (Not available for NY, MA, ID, IL, and TX)*/
+      @201 RX_Summ_Surg_Prim_Site_1998       $char2. /*RX Summ-Surg Prim site 1998+                          (Not available for NY, MA, ID, IL, and TX)*/
+      @203 RX_Summ_Scope_Reg_LN_Sur_2003     $char1. /*RX Summ-Scope Reg LN Sur (2003+)                      (Not available for NY, MA, ID, IL, and TX)*/
+      @204 RX_Summ_Surg_Oth_Reg_Dis_2003     $char1. /*RX Summ-Surg Oth reg/dis (2003+)                      (Not available for NY, MA, ID, IL, and TX)*/
+      @205 RXSummReg_LN_Examined_1998_2002   $char2. /*RX Summ-Reg LN examined (1998-2002)                   (Not available for NY, MA, ID, IL, and TX)*/
+      @207 RX_Summ_Systemic_Surg_Seq         $char1. /*RX Summ--Systemic Surg Seq                            (Not available for NY, MA, ID, IL, and TX)*/
+      @208 RX_Summ_Surg_Rad_Seq              $char1. /*Radiation Sequence with Surgery                       (Not available for NY, MA, ID, IL, and TX)*/
+      @209 Reasonnocancer_directed_surgery   $char1. /*Reason No Cancer-Directed Surgery                     (Not available for NY, MA, ID, IL, and TX)*/
+      @210 Radiation_recode                  $char1. /*Radiation Recode (0 and 9 combined) - created         (Not available for NY, MA, ID, IL, and TX)*/
+      @211 Chemotherapy_recode_yes_no_unk    $char1. /*CHEMOTHERAPY Recode, yes(1)/no/unknown(0) - created   (Not available for NY, MA, ID, IL, and TX)*/
+      @212 Sitespecificsurgery19731997vary   $char2. /*Site Specific Surgery (1973-1997)                     (Not available for NY, MA, ID, IL, and TX)*/
+      @214 Scopeofreglymphndsurg_1998_2002   $char1. /*Scope of Reg Lymph ND Surg (1998-2002)                (Not available for NY, MA, ID, IL, and TX)*/
+      @215 Surgeryofothregdissites19982002   $char1. /*Surgery of Oth Reg/Dis sites (1998-2002)              (Not available for NY, MA, ID, IL, and TX)*/
+      @216 Record_number_recode              $char2. /*Record Number Recode             */
+      @218 Age_recode_with_1_year_olds       $char2. /*Age Recode with <1 Year Olds     */
+      @220 Site_recode_ICD_O_3_WHO_2008      $char5. /*Site Recode ICD-O-3/WHO 2008)    */
+      @230 Site_recode_rare_tumors           $char5. /*Site Recode - rare tumor*/
+      @240 Behavior_recode_for_analysis      $char1. /*Behavior Recode for Analysis*/
+      @241 Histologyrecode_broad_groupings   $char2. /*Histology Recode - Broad Groupings*/
+      @243 Histologyrecode_Brain_groupings   $char2. /*Histology Recode - Brain Groupings*/
+      @245 ICCCsiterecodeextended3rdeditio   $char3. /*ICCC Site Recode Extended 3rd Edition/IARC 2017*/
+      @248 TNM_7_CS_v0204_Schema_thru_2017   $char3. /*TNM 7/CS v0204+ Schema (thru 2017)  (Not available for NY, MA, ID, IL, and TX)*/
+      @251 TNM_7_CS_v0204_Schema_recode      $char3. /*TNM 7/CS v0204+ Schema Recode       (Not available for NY, MA, ID, IL, and TX)*/
+      @254 Race_recode_White_Black_Other     $char1. /*Race Recode (White, Black, Other)*/
+      @255 Race_recode_W_B_AI_API            $char1. /*Race Recode (W, B, AI, API)*/
+      @256 OriginrecodeNHIAHispanicNonHisp   $char1. /*Origin Recode NHIA (Hispanic, Non-Hispanic)*/
+      @257 RaceandoriginrecodeNHWNHBNHAIAN   $char1. /*Race and origin recode (NHW, NHB, NHAIAN, NHAPI, Hispanic)*/
+      @258 SEER_historic_stage_A_1973_2015   $char1. /*SEER Historic Stage A (1973-2015)     (Not available for NY, MA, ID, IL, and TX)*/
+      @259 AJCCstage_3rd_edition_1988_2003   $char2. /*AJCC Stage 3rd Edition (1988-2003)    (Not available for NY, MA, ID, IL, and TX)*/
+      @261 SEERmodifiedAJCCstage3rd1988200   $char2. /*SEER Modified AJCC Stage 3rd Edition (1988-2003)   (Not available for NY, MA, ID, IL, and TX)*/
+      @263 Firstmalignantprimary_indicator   $char1. /*First Malignant Primary Indicator*/
+      @264 state                             $char2. /*FIPS State*/
+      @266 county                            $char3. /*FIPS County*/
+      @274 Medianhouseholdincomeinflation    $char2. /*Median Household Income Inflation adj to 2019*/
+      @276 Rural_Urban_Continuum_Code        $char2. /*Rural-Urban Continuum Code*/
+      @278 PRCDA_2020                        $char1. /*PRCDA - 2020*/
+      @279 PRCDA_Region                      $char1. /*PRCDA - Region*/
+      @280 COD_to_site_recode                $char5. /*COD to Site Recode        (Not available for MA and IL)*/
+      @285 COD_to_site_rec_KM                $char5. /*COD to Site Recode KM     (Not available for MA and IL)*/
+      @290 CODtositerecodeICDO32023Revisio   $char3. /*COD to site recode ICD-O-3 2023 Revision                  (Not available for MA and IL)*/
+      @293 CODtositerecodeICDO32023RevisioA  $char3. /*COD to site recode ICD-O-3 2023 Revision Expanded (1999+) (Not available for MA and IL)*/
+      @296 Vitalstatusrecodestudycutoffuse   $char1. /*Vital Status Recode (Study Cutoff Used) (Not available for MA and IL)*/
+      @297 IHS_Link                          $char1. /*IHS LINK*/
+      @298 Summary_stage_2000_1998_2017      $char1. /*Summary Stage 2000 (1998-2017) (Not available for NY, MA, ID, IL, and TX)*/
+      @299 AYA_site_recode_2020_Revision     $char3. /*AYA Site Recode 2020 Revision*/
+      @302 Lymphoidneoplasmrecode2021Revis   $char2. /*Lymphoid neoplasm recode 2021 Revision*/
+      @304 SEER_Brain_and_CNS_Recode         $char2. /*SEER Brain and CNS Recode*/
+      @306 SiterecodeICD_O_3_2023_Revision   $char2. /*Site recode ICD-O-3 2023 Revision*/      
+      @308 SiterecodeICDO32023RevisionExpa   $char2. /*Site recode ICD-O-3 2023 Revision Expanded*/
+      @310 ICCCsiterecode3rdeditionIARC201   $char3. /*ICCC Site Recode 3rd Edition/IARC 2017*/
+      @313 SEERcausespecificdeathclassific   $char1. /*SEER Cause-Specific Death Classification (Not available for MA and IL)*/
+      @314 SEERothercauseofdeathclassifica   $char1. /*SEER Other Cause of Death Classification (Not available for MA and IL)*/
+      @315 CSTumor_Size_Ext_Eval_2004_2015   $char1. /*CS Tumor Size/Ext Eval (2004-2015)       (Not available for NY, MA, ID, IL, and TX)*/
+      @316 CS_Reg_Node_Eval_2004_2015        $char1. /*CS Reg Node Eval (2004-2015)             (Not available for NY, MA, ID, IL, and TX)*/
+      @317 CS_Mets_Eval_2004_2015            $char1. /*CS Mets Eval (2004-2015)                 (Not available for NY, MA, ID, IL, and TX)*/
+      @318 Primary_by_international_rules    $char1. /*Primary by International Rules*/
+      @319 ERStatusRecodeBreastCancer_1990   $char1. /*ER Status Recode Breast Cancer (1990+)      (Not available for NY, MA, ID, IL, and TX)*/
+      @320 PRStatusRecodeBreastCancer_1990   $char1. /*PR Status Recode Breast Cancer (1990+)      (Not available for NY, MA, ID, IL, and TX)*/
+      @321 CS_Schema_AJCC_6th_Edition        $char2. /*CS Schema--AJCC 6th Edition                 (Not available for NY, MA, ID, IL, and TX)*/
+      @323 LymphvascularInvasion2004varyin   $char1. /*Lymph Vascular Invasion (2004+ Varying by Schema) (Not available for NY, MA, ID, IL, and TX)*/
+      @324 Survival_months                   $char4. /*Survival Months                             (Not available for MA and IL)*/
+      @328 Survival_months_flag              $char1. /*Survival Months Flag                        (Not available for MA and IL)*/
+      @329 Derived_AJCC_T_7th_ed_2010_2015   $char3. /*Derived AJCC T, 7th Ed 2010-2015)           (Not available for NY, MA, ID, IL, and TX)*/
+      @333 Derived_AJCC_N_7th_ed_2010_2015   $char3. /*Derived AJCC N, 7th Ed 2010-2015)           (Not available for NY, MA, ID, IL, and TX)*/
+      @336 Derived_AJCC_M_7th_ed_2010_2015   $char3. /*Derived AJCC M, 7th Ed 2010-2015)           (Not available for NY, MA, ID, IL, and TX)*/
+      @339 DerivedAJCCStageGroup7thed20102   $char3. /*Derived AJCC Stage Group, 7th Ed 2010-2015) (Not available for NY, MA, ID, IL, and TX)*/
+      @342 V7thEditionStageGroupRecode2016   $char3. /*7th Edition Stage Group Recode (2016-2017)*/
+      @350 BreastAdjustedAJCC6thT1988_2015   $char2. /*Breast--Adjusted AJCC 6th T (1988-2015)     (Not available for NY, MA, ID, IL, and TX)*/
+      @352 BreastAdjustedAJCC6thN1988_2015   $char2. /*Breast--Adjusted AJCC 6th N (1988-2015)     (Not available for NY, MA, ID, IL, and TX)*/
+      @354 BreastAdjustedAJCC6thM1988_2015   $char2. /*Breast--Adjusted AJCC 6th M (1988-2015)     (Not available for NY, MA, ID, IL, and TX)*/
+      @356 BreastAdjustedAJCC6thStage19882   $char2. /*Breast--Adjusted AJCC 6th Stage (1988-2015) (Not available for NY, MA, ID, IL, and TX)*/
+      @358 Derived_HER2_Recode_2010          $char1. /*Derived HER2 Recode (2010+)                 (Not available for NY, MA, ID, IL, and TX)*/
+      @359 Breast_Subtype_2010               $char1. /*Breast Subtype (2010+)*/
+      @360 LymphomaAnnArborStage_1983_2015   $char1. /*Lymphomas: Ann Arbor Staging (1983-2015)             (Not available for NY, MA, ID, IL, and TX)*/
+      @361 SEERCombinedMetsat_DX_bone_2010   $char1. /*SEER Combined Mets at Dx-Bone (2010+)                (Not available for NY, MA, ID, IL, and TX)*/
+      @362 SEERCombinedMetsatDX_brain_2010   $char1. /*SEER Combined Mets at Dx-Brain (2010+)               (Not available for NY, MA, ID, IL, and TX)*/
+      @363 SEERCombinedMetsatDX_liver_2010   $char1. /*SEER Combined Mets at Dx-Liver (2010+)               (Not available for NY, MA, ID, IL, and TX)*/
+      @364 SEERCombinedMetsat_DX_lung_2010   $char1. /*SEER Combined Mets at Dx-Lung (2010+)                (Not available for NY, MA, ID, IL, and TX)*/
+      @365 TvaluebasedonAJCC_3rd_1988_2003   $char2. /*T Value - Based on AJCC 3rd (1988-2003)              (Not available for NY, MA, ID, IL, and TX)*/
+      @367 NvaluebasedonAJCC_3rd_1988_2003   $char2. /*N Value - Based on AJCC 3rd (1988-2003)              (Not available for NY, MA, ID, IL, and TX)*/
+      @369 MvaluebasedonAJCC_3rd_1988_2003   $char2. /*M Value - Based on AJCC 3rd (1988-2003)              (Not available for NY, MA, ID, IL, and TX)*/
+      @371 Totalnumberofinsitumalignanttum   $char2. /*Total Number of In Situ/Malignant Tumors for Patient (Not available for NY, MA, ID, IL, and TX)*/
+      @373 Totalnumberofbenignborderlinetu   $char2. /*Total Number of Benign/Borderline Tumors for Patient (Not available for NY, MA, ID, IL, and TX)*/
+      @375 RadiationtoBrainorCNSRecode1988   $char1. /*Radiation to Brain or CNS Recode (1988-1997)         (Not available for NY, MA, ID, IL, and TX)*/
+      @376 TumorSize_Over_Time_Recode_1988   $char3. /*Tumor Size Over Time Recode (1988+)                  (Not available for NY, MA, ID, IL, and TX)*/
+      @379 Tumor_Size_Summary_2016           $char3. /*Tumor Size Summary (2016+)                           (Not available for NY, MA, ID, IL, and TX)*/
+      @382 DerivedSEERCmbStg_Grp_2016_2017   $char5. /*Derived SEER Combined STG GRP (2016+)   (Not available for NY, MA, ID, IL, and TX)*/
+      @387 DerivedSEERCombined_T_2016_2017   $char5. /*Derived SEER Combined T (2016+)         (Not available for NY, MA, ID, IL, and TX)*/
+      @392 DerivedSEERCombined_N_2016_2017   $char5. /*Derived SEER Combined N (2016+)         (Not available for NY, MA, ID, IL, and TX)*/
+      @397 DerivedSEERCombined_M_2016_2017   $char5. /*Derived SEER Combined M (2016+)         (Not available for NY, MA, ID, IL, and TX)*/
+      @402 DerivedSEERCombinedTSrc20162017   $char1. /*Derived SEER Combined T SRC (2016+)     (Not available for NY, MA, ID, IL, and TX)*/
+      @403 DerivedSEERCombinedNSrc20162017   $char1. /*Derived SEER Combined N SRC (2016+)     (Not available for NY, MA, ID, IL, and TX)*/
+      @404 DerivedSEERCombinedMSrc20162017   $char1. /*Derived SEER Combined M SRC (2016+)     (Not available for NY, MA, ID, IL, and TX)*/
+      @405 TNM_Edition_Number_2016_2017      $char2. /*TNM Edition Number (2016-2017)          (Not available for NY, MA, ID, IL, and TX)*/
+      @407 Mets_at_DX_Distant_LN_2016        $char1. /*Mets at Dx-Distant LN (2016+)           (Not available for NY, MA, ID, IL, and TX)*/
+      @408 Mets_at_DX_Other_2016             $char1. /*Mets at DX--Other (2016+)               (Not available for NY, MA, ID, IL, and TX)*/
+      @409 AJCC_ID_2018                      $char4. /*AJCC ID (2018+)*/
+      @413 EOD_Schema_ID_Recode_2010         $char3. /*EOD Schema ID Recode (2010+)*/
+      @416 Derived_EOD_2018_T_2018           $char15. /*Derived EOD 2018 T (2018+)             (Not available for NY, MA, ID, IL, and TX)*/
+      @431 Derived_EOD_2018_N_2018           $char15. /*Derived EOD 2018 N (2018+)             (Not available for NY, MA, ID, IL, and TX)*/
+      @446 Derived_EOD_2018_M_2018           $char15. /*Derived EOD 2018 M (2018+)             (Not available for NY, MA, ID, IL, and TX)*/
+      @461 DerivedEOD2018_Stage_Group_2018   $char15. /*Derived EOD 2018 Stage Group (2018+)   (Not available for NY, MA, ID, IL, and TX)*/
+      @476 EOD_Primary_Tumor_2018            $char3.  /*EOD Primary Tumor (2018+)              (Not available for NY, MA, ID, IL, and TX)*/
+      @479 EOD_Regional_Nodes_2018           $char3.  /*EOD Regional Nodes (2018+)             (Not available for NY, MA, ID, IL, and TX)*/
+      @482 EOD_Mets_2018                     $char2.  /*EOD Mets (2018+)                       (Not available for NY, MA, ID, IL, and TX)*/
+      @484 ProstatePathologicalExtension20   $char3.  /*Prostate Pathological Extension (2018+) */
+      @487 Timefromdiagnosistotreatmentind   $char3.  /*Time from diagnosis to treatment in days recode                    (Not available for NY, MA, ID, IL, and TX)*/
+      @500 Brain_Molecular_Markers_2018      $char3.  /*Brain Molecular Markers (2018+)                                    (Not available for NY, MA, ID, IL, and TX)*/
+      @503 Breslow_Tumor_Thickness_2018      $char4.  /*Breslow Tumor Thickness (2018+)                                    (Not available for NY, MA, ID, IL, and TX)*/
+      @508 High_Risk_Cytogenetics_2018       $char1.  /*High Risk Cytogenetics (2018+)                                     (Not available for NY, MA, ID, IL, and TX)*/
+      @509 JAK2_2018                         $char1.  /*JAK2 (2018+)                                                       (Not available for NY, MA, ID, IL, and TX)*/
+      @510 KITGeneImmunohistochemistry2018   $char1.  /*KIT Gene Immunohistochemistry (2018+)                              (Not available for NY, MA, ID, IL, and TX)*/
+      @511 KRAS_2018                         $char1.  /*KRAS (2018+)                                                       (Not available for NY, MA, ID, IL, and TX)*/
+      @512 MethylationofO6MethylguanineMet   $char1.  /*Methylation of O6-Methylguanine-Methyltransferase (2018+)          (Not available for NY, MA, ID, IL, and TX)*/
+      @513 MicrosatelliteInstabilityMSI201   $char1.  /*Microsatellite Instability (MSI) (2018+)                           (Not available for NY, MA, ID, IL, and TX)*/
+      @514 SchemaDiscriminator2Oropharynge   $char1.  /*Schema Discriminator 2: Oropharyngeal p16 (2018+)                  (Not available for NY, MA, ID, IL, and TX)*/
+      @515 Estrogen_Receptor_Summary_2018    $char1.  /*Estrogen Receptor Summary (2018+)                                  (Not available for NY, MA, ID, IL, and TX)*/
+      @516 ProgesteroneReceptorSummary2018   $char1.  /*Progesterone Receptor Summary (2018+)                              (Not available for NY, MA, ID, IL, and TX)*/
+      @517 HER2_Overall_Summary_2018         $char2.  /*HER2 Overall Summary (2018+)                                       (Not available for NY, MA, ID, IL, and TX)*/
+      @519 SentinelLymphNodesPositive_2018   $char2.  /*Sentinel Lymph Nodes Positive (2018+)                              (Not available for NY, MA, ID, IL, and TX)*/
+      @521 SentinelLymphNodesExamined_2018   $char2.  /*Sentinel Lymph Nodes Examined (2018+)                              (Not available for NY, MA, ID, IL, and TX)*/
+      @523 AFPPostOrchiectomyLabValueRecod   $char3.  /*AFP Post-Orchiectomy Lab Value Recode (2010+)                      (Not available for NY, MA, ID, IL, and TX)*/                                                     
+      @526 AFPPretreatmentInterpretationRe   $char2.  /*AFP Pretreatment Interpretation Recode (2010+)                     (Not available for NY, MA, ID, IL, and TX)*/                                                     
+      @528 B_Symptoms_Recode_2010	           $char2.  /*B Symptoms Recode (2010+)"                                         (Not available for NY, MA, ID, IL, and TX)*/                                                     
+      @530 Breslow_Thickness_Recode_2010     $char5.  /*Breslow Thickness Recode (2010+)                                   (Not available for NY, MA, ID, IL, and TX)*/                    
+      @535 CA125PretreatmentInterpretation   $char2.  /*CA-125 Pretreatment Interpretation Recode (2010+)                  (Not available for NY, MA, ID, IL, and TX)*/                                                      
+      @537 CEAPretreatmentInterpretationRe   $char2.  /*CEA Pretreatment Interpretation Recode (2010+)                     (Not available for NY, MA, ID, IL, and TX)*/                                                      
+      @539 Chromosome19qLossofHeterozygosi   $char2.  /*Chromosome 19q: Loss of Heterozygosity (LOH) Recode (2010+)        (Not available for NY, MA, ID, IL, and TX)*/                                                      
+      @541 Chromosome1pLossofHeterozygosit   $char2.  /*Chromosome 1p: Loss of Heterozygosity (LOH) Recode (2010+)         (Not available for NY, MA, ID, IL, and TX)*/                                                      
+      @543 Fibrosis_Score_Recode_2010	       $char2.  /*Fibrosis Score Recode (2010+)                                      (Not available for NY, MA, ID, IL, and TX)*/                                                     
+      @545 GestationalTrophoblasticPrognos   $char2.  /*Gestational Trophoblastic Prognostic Scoring Index Recode (2010+)  (Not available for NY, MA, ID, IL, and TX)*/                                                      
+      @547 GleasonPatternsClinicalRecode20   $char3.  /*Gleason Patterns Clinical Recode (2010+)                           (Not available for NY, MA, ID, IL, and TX)*/                                                      
+      @550 GleasonPatternsPathologicalReco   $char3.  /*Gleason Patterns Pathological Recode (2010+)                       (Not available for NY, MA, ID, IL, and TX)*/                                                      
+      @553 GleasonScoreClinicalRecode_2010   $char2.  /*Gleason Score Clinical Recode (2010+)                              (Not available for NY, MA, ID, IL, and TX)*/                                                      
+      @555 GleasonScorePathologicalRecode2   $char2.  /*Gleason Score Pathological Recode (2010+)                          (Not available for NY, MA, ID, IL, and TX)*/                                                      
+      @557 hCGPostOrchiectomyRangeRecode20   $char2.  /*hCG Post-Orchiectomy Range Recode (2010+)                          (Not available for NY, MA, ID, IL, and TX)*/                                                      
+      @559 InvasionBeyondCapsuleRecode2010   $char2.  /*Invasion Beyond Capsule Recode (2010+)                             (Not available for NY, MA, ID, IL, and TX)*/                                                      
+      @561 IpsilateralAdrenalGlandInvolvem   $char2.  /*Ipsilateral Adrenal Gland Involvement Recode (2010+)               (Not available for NY, MA, ID, IL, and TX)*/                                                      
+      @563 LDHPostOrchiectomyRangeRecode20   $char2.  /*LDH Post-Orchiectomy Range Recode (2010+)                          (Not available for NY, MA, ID, IL, and TX)*/                                                      
+      @565 LDHPretreatmentLevelRecode_2010   $char2.  /*LDH Pretreatment Level Recode (2010+)                              (Not available for NY, MA, ID, IL, and TX)*/                                                      
+      @567 LNHeadandNeckLevelsIIIIRecode20   $char2.  /*LN Head and Neck Levels I-III Recode (2010+)                       (Not available for NY, MA, ID, IL, and TX)*/                                                                                                                       
+      @569 LNHeadandNeckLevelsIVVRecode201   $char2.  /*LN Head and Neck Levels IV-V Recode (2010+)                        (Not available for NY, MA, ID, IL, and TX)*/                                                      
+      @571 LNHeadandNeckLevelsVIVIIRecode2   $char2.  /*LN Head and Neck Levels VI-VII Recode (2010+)                      (Not available for NY, MA, ID, IL, and TX)*/                                                      
+      @573 LNHeadandNeck_Other_Recode_2010   $char2.  /*LN Head and Neck Other Recode (2010+)                              (Not available for NY, MA, ID, IL, and TX)*/                                                      
+      @575 LNPositiveAxillaryLevelIIIRecod   $char3.  /*LN Positive Axillary Level I-II Recode (2010+)                     (Not available for NY, MA, ID, IL, and TX)*/                                                      
+      @578 Lymph_Node_Size_Recode_2010	     $char3.  /*Lymph Node Size Recode (2010+)                                     (Not available for NY, MA, ID, IL, and TX)*/                                                      
+      @581 MajorVeinInvolvementRecode_2010   $char2.  /*Major Vein Involvement Recode (2010+)                              (Not available for NY, MA, ID, IL, and TX)*/                                                      
+      @583 MeasuredBasalDiameterRecode2010   $char5.  /*Measured Basal Diameter Recode (2010+)                             (Not available for NY, MA, ID, IL, and TX)*/                                                      
+      @588 Measured_Thickness_Recode_2010    $char5.  /*Measured Thickness Recode (2010+)                                  (Not available for NY, MA, ID, IL, and TX)*/                   
+      @593 MethylationofO6MethylguanineMetA  $char2.  /*Methylation of O6-Methylguanine-Methyltransferase Recode (2010+)   (Not available for NY, MA, ID, IL, and TX)*/
+      @595 MitoticRateMelanoma_Recode_2010   $char3.  /*Mitotic Rate Melanoma Recode (2010+)                               (Not available for NY, MA, ID, IL, and TX)*/                
+      @598 NumberofCoresPositiveRecode2010   $char3.  /*Number of Cores Positive Recode (2010+)                            (Not available for NY, MA, ID, IL, and TX)*/                
+      @601 NumberofCoresExaminedRecode2010   $char3.  /*Number of Cores Examined Recode (2010+)                            (Not available for NY, MA, ID, IL, and TX)*/                
+      @604 NumberofExaminedParaAorticNodes   $char3.  /*Number of Examined Para-Aortic Nodes Recode (2010+)                (Not available for NY, MA, ID, IL, and TX)*/                
+      @607 NumberofExaminedPelvicNodesReco   $char3.  /*Number of Examined Pelvic Nodes Recode (2010+)                     (Not available for NY, MA, ID, IL, and TX)*/                
+      @610 NumberofPositiveParaAorticNodes   $char3.  /*Number of Positive Para-Aortic Nodes Recode (2010+)                (Not available for NY, MA, ID, IL, and TX)*/                
+      @613 NumberofPositivePelvicNodesReco   $char3.  /*Number of Positive Pelvic Nodes Recode (2010+)                     (Not available for NY, MA, ID, IL, and TX)*/                
+      @616 Perineural_Invasion_Recode_2010   $char2.  /*Perineural Invasion Recode (2010+)                                 (Not available for NY, MA, ID, IL, and TX)*/                
+      @618 PeripheralBloodInvolvementRecod   $char2.  /*Peripheral Blood Involvement Recode (2010+)                        (Not available for NY, MA, ID, IL, and TX)*/                
+      @620 Peritoneal_Cytology_Recode_2010   $char2.  /*Peritoneal Cytology Recode (2010+)                                 (Not available for NY, MA, ID, IL, and TX)*/                
+      @622 Pleural_Effusion_Recode_2010	     $char2.  /*Pleural Effusion Recode (2010+)                                    (Not available for NY, MA, ID, IL, and TX)*/                
+      @624 PSA_Lab_Value_Recode_2010	       $char5.  /*PSA Lab Value Recode (2010+)                                       (Not available for NY, MA, ID, IL, and TX)*/                
+      @629 ResidualTumorVolumePostCytoredu   $char3.  /*Residual Tumor Volume Post Cytoreduction Recode (2010+)            (Not available for NY, MA, ID, IL, and TX)*/                
+      @632 ResponsetoNeoadjuvantTherapyRec   $char2.  /*Response to Neoadjuvant Therapy Recode (2010+)                     (Not available for NY, MA, ID, IL, and TX)*/                
+      @634 SarcomatoidFeatures_Recode_2010   $char2.  /*Sarcomatoid Features Recode (2010+)                                (Not available for NY, MA, ID, IL, and TX)*/                
+      @636 SeparateTumorNodulesIpsilateral   $char2.  /*Separate Tumor Nodules Ipsilateral Lung Recode (2010+)             (Not available for NY, MA, ID, IL, and TX)*/                
+      @638 Tumor_Deposits_Recode_2010	       $char3.  /*Tumor Deposits Recode (2010+)                                      (Not available for NY, MA, ID, IL, and TX)*/                
+      @641 Ulceration_Recode_2010	           $char2.  /*Ulceration Recode (2010+)                                          (Not available for NY, MA, ID, IL, and TX)*/                
+      @643 VisceralandParietalPleuralInvas   $char2.  /*Visceral and Parietal Pleural Invasion Recode (2010+)              (Not available for NY, MA, ID, IL, and TX)*/                
+      @645 MultipleMyelomaTerminologyRecod   $char1.  /*Multiple Myeloma Terminology Recode (2012+)                        (Not available for NY, MA, ID, IL, and TX)*/                                    
+ 
+     /*Not Public but released*/
+      @660 Census_Tract_1990                 $char6. /*Census Tract 1990, encrypted*/
+      @666 Census_Tract_2000                 $char6. /*Census Tract 2000, encrypted*/
+      @672 Census_Tract_2010                 $char6. /*Census Tract 2010, encrypted*/
+      @684 Census_Coding_System              $char1. /*Coding System for Census Tract 1970/80/90*/
+      @685 Census_Tract_Certainty_1990       $char1. /*Census Tract Certainty 1970/1980/1990*/
+      @686 Census_Tract_Certainty_2000       $char1. /*Census Tract Certainty 2000*/
+      @687 Census_Tract_Certainty_2010       $char1. /*Census Tract Certainty 2010*/
+      @689 Rural_Urban_Continuum_Code_1993   $char2. /*Rural-Urban Continuum Code 1993 - From SEER*Stat*/
+      @691 Rural_Urban_Continuum_Code_2003   $char2. /*Rural-Urban Continuum Code 2003 - From SEER*Stat*/
+      @693 Rural_Urban_Continuum_Code_2013   $char2. /*Rural-Urban Continuum Code 2013 - From SEER*Stat*/
+      @695 Health_Service_Area               $char4. /*Health Service Area - From SEER*Stat*/
+      @699 HealthService_Area_NCI_Modified   $char4. /*Health Service Area NCI Modified - From SEER*Stat*/
+      @703 County_at_DX_Geocode_1990         $char3. /*County at DX Geocode 1990*/
+      @706 County_at_DX_Geocode_2000         $char3. /*County at DX Geocode 2000*/
+      @709 County_at_DX_Geocode_2010         $char3. /*County at DX Geocode 2010*/
+      @712 Month_of_Death_Recode             $char2. /*Death Month based on Vital Status     (Not available for MA and IL)*/
+      @714 Month_of_follow_up_recode         $char2. /*Month of Follow-up Recode, study cutoff used (Not available for MA and IL)*/
+      @716 Year_of_birth                     $char4. /*Year of Birth*/
+      @720 Month_therapy_started             $char2. /*Month Therapy Started*/
+      @722 Year_therapy_started              $char4. /*Year Therapy Started*/
+
+      @730 ENHANCED_FIVE_PERCENT_FLAG        $char1. /*Five Percent Flag from MBSF*/
+      @731 Date_of_Death_Flag_created        $char1. /*Date of Death Flag (SEER vs Medicare) (Not available for MA and IL)*/
+      @732 Date_of_Birth_Flag_created        $char1. /*Date of Birth Flag (SEER vs Medicare) */
+ 
+      @740 Yost_ACS_2006_2010                5. /*Yost Index (ACS 2006-2010)*/
+      @745 Yost_ACS_2010_2014                5. /*Yost Index (ACS 2010-2014)*/
+      @750 Yost_ACS_2013_2017                5. /*Yost Index (ACS 2013-2017)*/
+      @755 Yost_ACS_2006_2010_State_based    5. /*Yost Index (ACS 2006-2010) - State based*/
+      @760 Yost_ACS_2010_2014_State_based    5. /*Yost Index (ACS 2010-2014) - State based*/
+      @765 Yost_ACS_2013_2017_State_based    5. /*Yost Index (ACS 2013-2017) - State based*/
+      @770 Yost_ACS_2006_2010_quintile       $char1. /*Yost Index Quintile (ACS 2006-2010)*/
+      @771 Yost_ACS_2010_2014_quintile       $char1. /*Yost Index Quintile (ACS 2010-2014)*/
+      @772 Yost_ACS_2013_2017_quintile       $char1. /*Yost Index Quintile (ACS 2013-2017)*/
+      @773 YostACS20062010quintileStatebas   $char1. /*Yost Index Quintile (ACS 2006-2010) - State based*/
+      @774 YostACS20102014quintileStatebas   $char1. /*Yost Index Quintile (ACS 2010-2014) - State based*/
+      @775 YostACS20132017quintileStatebas   $char1. /*Yost Index Quintile (ACS 2013-2017) - State based*/
+      @776 OncotypeDXBreastRecurrenceScore   3. /*Oncotype DX Breast Recurrence Score  -- Needs special permission  (Not available for MA and TX)*/
+      @779 OncotypeDXRSgroupRS18RS1830RS30   1. /*Oncotype DX RS group (RS < 18, RS 18-30, RS > 30) -- Needs special permission  (Not available for MA and TX)*/
+      @780 OncotypeDXreasonno_score_linked   1. /*Oncotype DX reason no score linked -- Needs special permission    (Not available for MA and TX)*/
+      @781 Oncotype_DX_year_of_test_report   4. /*Oncotype DX year of test report -- Needs special permission       (Not available for MA and TX)*/
+      @785 OncotypeDX_month_of_test_report   2. /*Oncotype DX month of test report -- Needs special permission      (Not available for MA and TX)*/
+      @787 OncotypeDXmonthssince_diagnosis   3. /*Oncotype DX months since diagnosis -- Needs special permission    (Not available for MA and TX)*/
+ 
+      @790 BilirubinPretreatmentTotalLabVa   $char5. /*Bilirubin Pretreatment Total Lab Value Recode (2018+)*/
+      @795 BilirubinPretreatmentUnitofMeas   $char2. /*Bilirubin Pretreatment Unit of Measure Recode (2018+)*/
+
+      @800 adi_strank2015                    $char5. /*2015 ADI State Ranking -- Needs special permission*/
+      @805 adi_natrank2015                   $char5. /*2015 ADI National Ranking -- Needs special permission*/
+      @810 adi_strank2020                    $char5. /*2020 ADI State Ranking -- Needs special permission*/
+      @815 adi_natrank2020                   $char5. /*2020 ADI National Ranking -- Needs special permission*/
+      @820 adi_strank2022                    $char5. /*2022 ADI State Ranking -- Needs special permission*/
+      @825 adi_natrank2022                   $char5. /*2022 ADI National Ranking -- Needs special permission*/
+      
+      ;
+
+
+  label
+     PATIENT_ID                        = "Patient ID"
+     SEER_registry                     = "Registry"
+     SEERregistrywithCAandGAaswholes   = "Registry with CA and GA as whole states"
+     Louisiana20051stvs2ndhalfofyear   = "Louisiana 2005 1st vs 2nd half of the year"
+     Marital_status_at_diagnosis       = "Marital Status"
+     Race_ethnicity                    = "Race ethnicity"
+     sex                               = "Sex"
+     agerecodewithsingle_ages_and_90   = "Age recode with single ages and 90+"
+     agerecodewithsingle_ages_and_85   = "Age recode with single ages and 85+"
+     agerecodewith1_year_olds_and_90   = "Age recode with 1 < year olds and 90+"     
+     Sequence_number                   = "Sequence Number"
+     Month_of_diagnosis                = "Month of Diagnosis, Not month diagnosis recode"
+     Year_of_diagnosis                 = "Year of Diagnosis"
+     Year_of_follow_up_recode          = "Year of Follow-up Recode"
+     Year_of_death_recode              = "Year of Death Recode"    
+     CoC_Accredited_Flag_2018          = "CoC Accredited Flag (2018+)"
+     Month_of_diagnosis_recode         = "Month of Diagnosis Recode"
+     Primary_Site                      = "Primary Site"
+     Laterality                        = "Laterality"
+     Histologic_Type_ICD_O_3           = "Histologic type ICD-0-3"
+     Behavior_code_ICD_O_3             = "Behavior code ICD-0-3"
+     Schema_ID_2018                    = "Schema ID (2018+)"
+     Grade_Clinical_2018               = "Grade Clinical (2018+)"
+     Grade_Pathological_2018           = "Grade Pathological (2018+)"
+     Grade_Recode_thru_2017            = "Grade Recode (thru 2017)"
+     Derived_Summary_Grade_2018_2018   = "Derived Summary Grade 2018 (2018+)"
+     Diagnostic_Confirmation           = "Diagnostic Confirmation"
+     Type_of_Reporting_Source          = "Type of Reporting Source"
+     EOD_10_size_1988_2003             = "EOD 10 - SIZE (1998-2003)"
+     EOD_10_extent_1988_2003           = "EOD 10 - EXTENT (1998-2003)"
+     EOD10Prostatepath_ext_1995_2003   = "EOD 10 - Prostate path ext (1995-2003)"
+     EOD_10_nodes_1988_2003            = "EOD 10 - Nodes (1995-2003)"
+     Regional_nodes_positive_1988      = "EOD 10 - Regional Nodes positive (1988+)"
+     Regional_nodes_examined_1988      = "EOD 10 - Regional Nodes examined (1988+)"
+     Expanded_EOD_1_CP53_1973_1982     = "EOD - expanded 1st digit"
+     Expanded_EOD_2_CP54_1973_1982     = "EOD - expanded 2nd digit"
+     Expanded_EOD_3_CP55_1973_1982     = "EOD - expanded 3rd digit"
+     Expanded_EOD_4_CP56_1973_1982     = "EOD - expanded 4th digit"
+     Expanded_EOD_5_CP57_1973_1982     = "EOD - expanded 5th digit"
+     Expanded_EOD_6_CP58_1973_1982     = "EOD - expanded 6th digit"
+     Expanded_EOD_7_CP59_1973_1982     = "EOD - expanded 7th digit"
+     Expanded_EOD_8_CP60_1973_1982     = "EOD - expanded 8th digit"
+     Expanded_EOD_9_CP61_1973_1982     = "EOD - expanded 9th digit"
+     Expanded_EOD_10_CP62_1973_1982    = "EOD - expanded 10th digit"
+     Expanded_EOD_11_CP63_1973_1982    = "EOD - expanded 11th digit"
+     Expanded_EOD_12_CP64_1973_1982    = "EOD - expanded 12th digit"
+     Expanded_EOD_13_CP65_1973_1982    = "EOD - expanded 13th digit"
+     EOD_4_size_1983_1987              = "EOD 4 - Size (1983-1987)         "
+     EOD_4_extent_1983_1987            = "EOD 4 - Extent (1983-1987)       "
+     EOD_4_nodes_1983_1987             = "EOD 4 - Nodes (1983-1987)        "
+     Coding_system_EOD_1973_2003       = "EOD Coding System (1973-2003)    "
+     Tumor_marker_1_1990_2003          = "Tumor marker 1 (1990-2003)       "
+     Tumor_marker_2_1990_2003          = "Tumor marker 2 (1990-2003)       "
+     Tumor_marker_3_1998_2003          = "Tumor marker 3 (1990-2003        "
+     CS_tumor_size_2004_2015           = "CS Tumor size (2004-2015)        "
+     CS_extension_2004_2015            = "CS extension (2004-2015)         "
+     CS_lymph_nodes_2004_2015          = "CS Lymph nodes (2004-2015)       "
+     CS_mets_at_dx_2004_2015           = "CS Mets at dx                    "
+     CSsitespecificfactor120042017va   = "CS site-specific factor 1 (2004-2017 varying by schema)"
+     CSsitespecificfactor220042017va   = "CS site-specific factor 2 (2004-2017 varying by schema)"
+     CSsitespecificfactor320042017va   = "CS site-specific factor 3 (2004-2017 varying by schema)"
+     CSsitespecificfactor420042017va   = "CS site-specific factor 4 (2004-2017 varying by schema)"
+     CSsitespecificfactor520042017va   = "CS site-specific factor 5 (2004-2017 varying by schema)"
+     CSsitespecificfactor620042017va   = "CS site-specific factor 6 (2004-2017 varying by schema)"
+     CSsitespecificfactor720042017va   = "CS site-specific factor 7 (2004-2017 varying by schema)"
+     CSsitespecificfactor820042017va   = "CS site-specific factor 8 (2004-2017 varying by schema)"
+     CSsitespecificfactor920042017va   = "CS site-specific factor 9 (2004-2017 varying by schema)"
+     CSsitespecificfactor1020042017v   = "CS site-specific factor 10 (2004-2017 varying by schema)"
+     CSsitespecificfactor1120042017v   = "CS site-specific factor 11 (2004-2017 varying by schema)"
+     CSsitespecificfactor1220042017v   = "CS site-specific factor 12 (2004-2017 varying by schema)"
+     CSsitespecificfactor1320042017v   = "CS site-specific factor 13 (2004-2017 varying by schema)"
+     CSsitespecificfactor1520042017v   = "CS site-specific factor 15 (2004-2017 varying by schema)"
+     CSsitespecificfactor1620042017v   = "CS site-specific factor 16 (2004-2017 varying by schema)"
+     CSsitespecificfactor2520042017v   = "CS site-specific factor 25 (2004-2017 varying by schema)"
+     Derived_AJCC_T_6th_ed_2004_2015   = "Derived AJCC T 6th ed (2004-2015)"
+     Derived_AJCC_N_6th_ed_2004_2015   = "Derived AJCC N 6th ed (2004-2015)"
+     Derived_AJCC_M_6th_ed_2004_2015   = "Derived AJCC M 6th ed (2004-2015)"
+     DerivedAJCCStageGroup6thed20042   = "Derived AJCC STAGE Group 6th ed (2004-2015)"
+     SEERCombinedSummaryStage2000200   = "SEER Combined Summary Stage 2000 (2004+)"
+     Combined_Summary_Stage_2004       = "Combined Summary Stage (2004+)"
+     CSversioninputoriginal2004_2015   = "CS version input original (2004-2015)"
+     CS_version_derived_2004_2015      = "CS version derived (2004-2015)"
+     CSversioninputcurrent_2004_2015   = "CS version input current (2004-2015)"
+     RX_Summ_Surg_Prim_Site_1998       = "RX Summ-Surg Prim site 1998+     "
+     RX_Summ_Scope_Reg_LN_Sur_2003     = "RX Summ-Scope Reg LN Sur (2003+) "
+     RX_Summ_Surg_Oth_Reg_Dis_2003     = "RX Summ-Surg Oth reg/dis (2003+) "
+     RXSummReg_LN_Examined_1998_2002   = "RX Summ-Reg LN examined (1998-2002)"
+     RX_Summ_Systemic_Surg_Seq         = "RX Summ--Systemic Surg Seq"
+     RX_Summ_Surg_Rad_Seq              = "Radiation Sequence with Surgery"
+     Reasonnocancer_directed_surgery   = "Reason No Cancer-Directed Surgery"
+     Radiation_recode                  = "Radiation Recode (0 and 9 combined) - created"
+     Chemotherapy_recode_yes_no_unk    = "CHEMOTHERAPY Recode, yes(1)/no/unknown(0) - created"
+     Sitespecificsurgery19731997vary   = "Site Specific Surgery (1973-1997)"
+     Scopeofreglymphndsurg_1998_2002   = "Scope of Reg Lymph ND Surg (1998-2002)"
+     Surgeryofothregdissites19982002   = "Surgery of Oth Reg/Dis sites (1998-2002)"
+     Record_number_recode              = "Record Number Recode             "
+     Age_recode_with_1_year_olds       = "Age Recode with <1 Year Olds     "
+     Site_recode_ICD_O_3_WHO_2008      = "Site Recode ICD-O-3/WHO 2008)    "
+     Site_recode_rare_tumors           = "Site recode - rare tumors"
+     Behavior_recode_for_analysis      = "Behavior Recode for Analysis"
+     Histologyrecode_broad_groupings   = "Histology Recode - Broad Groupings"
+     Histologyrecode_Brain_groupings   = "Histology Recode - Brain Groupings"
+     ICCCsiterecodeextended3rdeditio   = "ICCC Site Recode Extended 3rd Edition/IARC 2017"
+     TNM_7_CS_v0204_Schema_thru_2017   = "TNM 7/CS v0204+ Schema (thru 2017)"
+     TNM_7_CS_v0204_Schema_recode      = "TNM 7/CS v0204+ Schema recode"
+     Race_recode_White_Black_Other     = "Race Recode (White, Black, Other)"
+     Race_recode_W_B_AI_API            = "Race Recode (W, B, AI, API)"
+     OriginrecodeNHIAHispanicNonHisp   = "Origin Recode NHIA (Hispanic, Non-Hispanic)"
+     RaceandoriginrecodeNHWNHBNHAIAN   = "Race and origin recode (NHW, NHB, NHAIAN, NHAPI, Hispanic)"
+     SEER_historic_stage_A_1973_2015   = "SEER Historic Stage A (1973-2015)"
+     AJCCstage_3rd_edition_1988_2003   = "AJCC Stage 3rd Edition (1988-2003)"
+     SEERmodifiedAJCCstage3rd1988200   = "SEER Modified AJCC Stage 3rd Edition (1988-2003)"
+     Firstmalignantprimary_indicator   = "First Malignant Primary Indicator"
+     state                             = "FIPS State"
+     county                            = "FIPS County"
+     Medianhouseholdincomeinflation    = "County Attributes - Time Dependent Income"
+     Rural_Urban_Continuum_Code        = "County Attributes - Time Dependent Rurality"
+     PRCDA_2020                        = "PRCDA - 2020"
+     PRCDA_Region                      = "PRCDA - Region"
+     COD_to_site_recode                = "COD to Site Recode"
+     COD_to_site_rec_KM                = "COD to Site Recode KM"
+     CODtositerecodeICDO32023Revisio   = "COD to site recode ICD-O-3 2023 Revision"
+     CODtositerecodeICDO32023RevisioA  = "COD to site recode ICD-O-3 2023 Revision Expanded (1999+)"
+     Vitalstatusrecodestudycutoffuse   = "Vital Status Recode (Study Cutoff Used)"
+     IHS_Link                          = "IHS LINK"
+     Summary_stage_2000_1998_2017      = "Summary stage 2000 (1998-2017)"
+     AYA_site_recode_2020_Revision     = "AYA site recode 2020 Revision"
+     Lymphoidneoplasmrecode2021Revis   = "Lymphoid neoplasm recode 2021 Revision"
+     SEER_Brain_and_CNS_Recode         = "SEER Brain and CNS Recode"
+     SiterecodeICD_O_3_2023_Revision   = "Site recode ICD-O-3 2023 Revision"      
+     SiterecodeICDO32023RevisionExpa   = "Site recode ICD-O-3 2023 Revision Expanded"
+     ICCCsiterecode3rdeditionIARC201   = "ICCC Site Recode 3rd Edition/IARC 2017"
+     SEERcausespecificdeathclassific   = "SEER Cause-Specific Death Classification"
+     SEERothercauseofdeathclassifica   = "SEER Other Cause of Death Classification"
+     CSTumor_Size_Ext_Eval_2004_2015   = "CS Tumor Size/Ext Eval (2004-2015) "
+     CS_Reg_Node_Eval_2004_2015        = "CS Reg Node Eval (2004-2015)"
+     CS_Mets_Eval_2004_2015            = "CS Mets Eval (2004-2015)"
+     Primary_by_international_rules    = "Primary by International Rules"
+     ERStatusRecodeBreastCancer_1990   = "ER Status Recode Breast Cancer (1990+)"
+     PRStatusRecodeBreastCancer_1990   = "PR Status Recode Breast Cancer (1990+)"
+     CS_Schema_AJCC_6th_Edition        = "CS Schema--AJCC 6th Edition"
+     LymphvascularInvasion2004varyin   = "Lymph Vascular Invasion (2004+ Varying by Schema)"
+     Survival_months                   = "Survival Months"
+     Survival_months_flag              = "Survival Months Flag"
+     Derived_AJCC_T_7th_ed_2010_2015   = "Derived AJCC T, 7th Ed 2010-2015)"
+     Derived_AJCC_N_7th_ed_2010_2015   = "Derived AJCC N, 7th Ed 2010-2015)"
+     Derived_AJCC_M_7th_ed_2010_2015   = "Derived AJCC M, 7th Ed 2010-2015)"
+     DerivedAJCCStageGroup7thed20102   = "Derived AJCC Stage Group, 7th Ed 2010-2015)"
+     BreastAdjustedAJCC6thT1988_2015   = "Breast--Adjusted AJCC 6th T (1988-2015)"
+     BreastAdjustedAJCC6thN1988_2015   = "Breast--Adjusted AJCC 6th N (1988-2015)"
+     BreastAdjustedAJCC6thM1988_2015   = "Breast--Adjusted AJCC 6th M (1988-2015)"
+     BreastAdjustedAJCC6thStage19882   = "Breast--Adjusted AJCC 6th Stage (1988-2015)"
+     Derived_HER2_Recode_2010          = "Derived HER2 Recode (2010+)"
+     Breast_Subtype_2010               = "Breast Subtype (2010+)"
+     LymphomaAnnArborStage_1983_2015   = "Lymphomas: Ann Arbor Staging (1983-2015)"
+     SEERCombinedMetsat_DX_bone_2010   = "SEER Combined Mets at Dx-Bone (2010+)"
+     SEERCombinedMetsatDX_brain_2010   = "SEER Combined Mets at Dx-Brain (2010+)"
+     SEERCombinedMetsatDX_liver_2010   = "SEER Combined Mets at Dx-Liver (2010+)"
+     SEERCombinedMetsat_DX_lung_2010   = "SEER Combined Mets at Dx-Lung (2010+)"
+     TvaluebasedonAJCC_3rd_1988_2003   = "T Value - Based on AJCC 3rd (1988-2003)"
+     NvaluebasedonAJCC_3rd_1988_2003   = "N Value - Based on AJCC 3rd (1988-2003)"
+     MvaluebasedonAJCC_3rd_1988_2003   = "M Value - Based on AJCC 3rd (1988-2003)"
+     Totalnumberofinsitumalignanttum   = "Total Number of In Situ/Malignant Tumors for Patient"
+     Totalnumberofbenignborderlinetu   = "Total Number of Benign/Borderline Tumors for Patient"
+     RadiationtoBrainorCNSRecode1988   = "Radiation to Brain or CNS Recode (1988-1997)"
+     TumorSize_Over_Time_Recode_1988   = "Tumor Size Over Time Recode (1988+)"
+     Tumor_Size_Summary_2016           = "Tumor Size Summary (2016+)"
+     DerivedSEERCmbStg_Grp_2016_2017   = "Derived SEER Combined STG GRP (2016+)"
+     DerivedSEERCombined_T_2016_2017   = "Derived SEER Combined T (2016+)"
+     DerivedSEERCombined_N_2016_2017   = "Derived SEER Combined N (2016+)"
+     DerivedSEERCombined_M_2016_2017   = "Derived SEER Combined M (2016+)"
+     DerivedSEERCombinedTSrc20162017   = "Derived SEER Combined T SRC (2016+)"
+     DerivedSEERCombinedNSrc20162017   = "Derived SEER Combined N SRC (2016+)"
+     DerivedSEERCombinedMSrc20162017   = "Derived SEER Combined M SRC (2016+)"
+     TNM_Edition_Number_2016_2017      = "TNM Edition Number (2016-2017)"
+     Mets_at_DX_Distant_LN_2016        = "Mets at Dx-Distant LN (2016+)"
+     Mets_at_DX_Other_2016             = "Mets at DX--Other (2016+)"
+     AJCC_ID_2018                      = "AJCC ID (2018+)"
+     EOD_Schema_ID_Recode_2010         = "EOD Schema ID Recode (2010+)"
+     Derived_EOD_2018_T_2018           = "Derived EOD 2018 T (2018+)"
+     Derived_EOD_2018_N_2018           = "Derived EOD 2018 N (2018+)"
+     Derived_EOD_2018_M_2018           = "Derived EOD 2018 M (2018+)"
+     DerivedEOD2018_Stage_Group_2018   = "Derived EOD 2018 Stage Group (2018+)"
+     EOD_Primary_Tumor_2018            = "EOD Primary Tumor (2018+)"
+     EOD_Regional_Nodes_2018           = "EOD Regional Nodes (2018+)"
+     EOD_Mets_2018                     = "EOD Mets (2018+)"
+     ProstatePathologicalExtension20   = "Prostate Pathological Extension (2018+)"
+     Timefromdiagnosistotreatmentind   = "Time from diagnosis to treatment in days recode                    "
+     Brain_Molecular_Markers_2018      = "Brain Molecular Markers (2018+)                                    "
+     Breslow_Tumor_Thickness_2018      = "Breslow Tumor Thickness (2018+)                                    "
+     High_Risk_Cytogenetics_2018       = "High Risk Cytogenetics (2018+)                                     "
+     JAK2_2018                         = "JAK2 (2018+)                                                       "
+     KITGeneImmunohistochemistry2018   = "KIT Gene Immunohistochemistry (2018+)                              "
+     KRAS_2018                         = "KRAS (2018+)                                                       "
+     MethylationofO6MethylguanineMet   = "Methylation of O6-Methylguanine-Methyltransferase (2018+)          "
+     MicrosatelliteInstabilityMSI201   = "Microsatellite Instability (MSI) (2018+)                           "
+     SchemaDiscriminator2Oropharynge   = "Schema Discriminator 2: Oropharyngeal p16 (2018+)                  "
+     Estrogen_Receptor_Summary_2018    = "Estrogen Receptor Summary (2018+)                                  "
+     ProgesteroneReceptorSummary2018   = "Progesterone Receptor Summary (2018+)                              "
+     HER2_Overall_Summary_2018         = "HER2 Overall Summary (2018+)                                       "
+     SentinelLymphNodesPositive_2018   = "Sentinel Lymph Nodes Positive (2018+)                              "
+     SentinelLymphNodesExamined_2018   = "Sentinel Lymph Nodes Examined (2018+)                              "
+     AFPPostOrchiectomyLabValueRecod   = "AFP Post-Orchiectomy Lab Value Recode (2010+)                      "                                                     
+     AFPPretreatmentInterpretationRe   = "AFP Pretreatment Interpretation Recode (2010+)                     "                                                     
+     B_Symptoms_Recode_2010	       = "B Symptoms Recode (2010+)                                          "                                                     
+     Breslow_Thickness_Recode_2010     = "Breslow Thickness Recode (2010+)                                   "                    
+     CA125PretreatmentInterpretation   = "CA-125 Pretreatment Interpretation Recode (2010+)                  "                                                      
+     CEAPretreatmentInterpretationRe   = "CEA Pretreatment Interpretation Recode (2010+)                     "                                                      
+     Chromosome19qLossofHeterozygosi   = "Chromosome 19q: Loss of Heterozygosity (LOH) Recode (2010+)        "                                                      
+     Chromosome1pLossofHeterozygosit   = "Chromosome 1p: Loss of Heterozygosity (LOH) Recode (2010+)         "                                                      
+     Fibrosis_Score_Recode_2010	       = "Fibrosis Score Recode (2010+)                                      "                                                     
+     GestationalTrophoblasticPrognos   = "Gestational Trophoblastic Prognostic Scoring Index Recode (2010+)  "                                                      
+     GleasonPatternsClinicalRecode20   = "Gleason Patterns Clinical Recode (2010+)                           "                                                      
+     GleasonPatternsPathologicalReco   = "Gleason Patterns Pathological Recode (2010+)                       "                                                      
+     GleasonScoreClinicalRecode_2010   = "Gleason Score Clinical Recode (2010+)                              "                                                      
+     GleasonScorePathologicalRecode2   = "Gleason Score Pathological Recode (2010+)                          "                                                      
+     hCGPostOrchiectomyRangeRecode20   = "hCG Post-Orchiectomy Range Recode (2010+)                          "                                                      
+     InvasionBeyondCapsuleRecode2010   = "Invasion Beyond Capsule Recode (2010+)                             "                                                      
+     IpsilateralAdrenalGlandInvolvem   = "Ipsilateral Adrenal Gland Involvement Recode (2010+)               "                                                      
+     LDHPostOrchiectomyRangeRecode20   = "LDH Post-Orchiectomy Range Recode (2010+)                          "                                                      
+     LDHPretreatmentLevelRecode_2010   = "LDH Pretreatment Level Recode (2010+)                              "                                                      
+     LNHeadandNeckLevelsIIIIRecode20   = "LN Head and Neck Levels I-III Recode (2010+)                       "                                                                                                                       
+     LNHeadandNeckLevelsIVVRecode201   = "LN Head and Neck Levels IV-V Recode (2010+)                        "                                                      
+     LNHeadandNeckLevelsVIVIIRecode2   = "LN Head and Neck Levels VI-VII Recode (2010+)                      "                                                      
+     LNHeadandNeck_Other_Recode_2010   = "LN Head and Neck Other Recode (2010+)                              "                                                      
+     LNPositiveAxillaryLevelIIIRecod   = "LN Positive Axillary Level I-II Recode (2010+)                     "                                                      
+     Lymph_Node_Size_Recode_2010       = "Lymph Node Size Recode (2010+)                                     "                                                      
+     MajorVeinInvolvementRecode_2010   = "Major Vein Involvement Recode (2010+)                              "                                                      
+     MeasuredBasalDiameterRecode2010   = "Measured Basal Diameter Recode (2010+)                             "                                                      
+     Measured_Thickness_Recode_2010    = "Measured Thickness Recode (2010+)                                  "                   
+     MethylationofO6MethylguanineMetA  = "Methylation of O6-Methylguanine-Methyltransferase Recode (2010+)   "
+     MitoticRateMelanoma_Recode_2010   = "Mitotic Rate Melanoma Recode (2010+)                               "                
+     NumberofCoresPositiveRecode2010   = "Number of Cores Positive Recode (2010+)                            "                
+     NumberofCoresExaminedRecode2010   = "Number of Cores Examined Recode (2010+)                            "                
+     NumberofExaminedParaAorticNodes   = "Number of Examined Para-Aortic Nodes Recode (2010+)                "                
+     NumberofExaminedPelvicNodesReco   = "Number of Examined Pelvic Nodes Recode (2010+)                     "                
+     NumberofPositiveParaAorticNodes   = "Number of Positive Para-Aortic Nodes Recode (2010+)                "                
+     NumberofPositivePelvicNodesReco   = "Number of Positive Pelvic Nodes Recode (2010+)                     "                
+     Perineural_Invasion_Recode_2010   = "Perineural Invasion Recode (2010+)                                 "                
+     PeripheralBloodInvolvementRecod   = "Peripheral Blood Involvement Recode (2010+)                        "                
+     Peritoneal_Cytology_Recode_2010   = "Peritoneal Cytology Recode (2010+)                                 "                
+     Pleural_Effusion_Recode_2010      = "Pleural Effusion Recode (2010+)                                    "                
+     PSA_Lab_Value_Recode_2010	       = "PSA Lab Value Recode (2010+)                                       "                
+     ResidualTumorVolumePostCytoredu   = "Residual Tumor Volume Post Cytoreduction Recode (2010+)            "                
+     ResponsetoNeoadjuvantTherapyRec   = "Response to Neoadjuvant Therapy Recode (2010+)                     "                
+     SarcomatoidFeatures_Recode_2010   = "Sarcomatoid Features Recode (2010+)                                "                
+     SeparateTumorNodulesIpsilateral   = "Separate Tumor Nodules Ipsilateral Lung Recode (2010+)             "                
+     Tumor_Deposits_Recode_2010	       = "Tumor Deposits Recode (2010+)                                      "                
+     Ulceration_Recode_2010	       = "Ulceration Recode (2010+)                                          "                
+     VisceralandParietalPleuralInvas   = "Visceral and Parietal Pleural Invasion Recode (2010+)              "                
+     MultipleMyelomaTerminologyRecod   = "Multiple Myeloma Terminology Recode (2012+)"                                   
+     Census_Tract_1990                 = "Census Tract 1990"
+     Census_Tract_2000                 = "Census Tract 2000"
+     Census_Tract_2010                 = "Census Tract 2010"
+     Census_Coding_System              = "Coding System for Census Tract 1970/80/90"
+     Census_Tract_Certainty_1990       = "Census Tract Certainty 1970/1980/1990"
+     Census_Tract_Certainty_2000       = "Census Tract Certainty 2000"
+     Census_Tract_Certainty_2010       = "Census Tract Certainty 2010"
+     Rural_Urban_Continuum_Code_1993   = "Rural-Urban Continuum Code 1993 - From SEER*Stat"
+     Rural_Urban_Continuum_Code_2003   = "Rural-Urban Continuum Code 2003 - From SEER*Stat"
+     Rural_Urban_Continuum_Code_2013   = "Rural-Urban Continuum Code 2013 - From SEER*Stat"
+     Health_Service_Area               = "Health Service Area - From SEER*Stat"
+     HealthService_Area_NCI_Modified   = "Health Service Area NCI Modified - From SEER*Stat"
+     County_at_DX_Geocode_1990         = "County at DX Geocode 1990"
+     County_at_DX_Geocode_2000         = "County at DX Geocode 2000"
+     County_at_DX_Geocode_2010         = "County at DX Geocode 2010"
+     Month_of_death_recode             = "Death Month based on Vital Status"
+     Month_of_follow_up_recode         = "Month of Follow-up recode, study cutoff used"
+     Year_of_birth                     = "Year of Birth"
+     Month_therapy_started             = "Month Therapy Started"
+     Year_therapy_started              = "Year Therapy Started"
+     ENHANCED_FIVE_PERCENT_FLAG        = "Five Percent Flag from MBSF"
+     Date_of_Death_Flag_created        = "Date of Death Flag (SEER vs Medicare)"
+     Date_of_Birth_Flag_created        = "Date of Birth Flag (SEER vs Medicare)"
+     Yost_ACS_2006_2010                = "Yost Index (ACS 2006-2010)"
+     Yost_ACS_2010_2014                = "Yost Index (ACS 2010-2014)"
+     Yost_ACS_2013_2017                = "Yost Index (ACS 2013-2017)"
+     Yost_ACS_2006_2010_State_based    = "Yost Index (ACS 2006-2010) - State Based"
+     Yost_ACS_2010_2014_State_based    = "Yost Index (ACS 2010-2014) - State Based"
+     Yost_ACS_2013_2017_State_based    = "Yost Index (ACS 2013-2017) - State Based"
+     Yost_ACS_2006_2010_quintile       = "Yost Index Quintile (ACS 2006-2010)"
+     Yost_ACS_2010_2014_quintile       = "Yost Index Quintile (ACS 2010-2014)"
+     Yost_ACS_2013_2017_quintile       = "Yost Index Quintile (ACS 2013-2017)"
+     YostACS20062010quintileStatebas   = "Yost Index Quintile (ACS 2006-2010) - State Based"
+     YostACS20102014quintileStatebas   = "Yost Index Quintile (ACS 2010-2014) - State Based"
+     YostACS20132017quintileStatebas   = "Yost Index Quintile (ACS 2013-2017) - State Based"
+     OncotypeDXBreastRecurrenceScore   = "Oncotype DX Breast Recurrence Score  -- Needs special permission"
+     OncotypeDXRSgroupRS18RS1830RS30   = "Oncotype DX RS group (RS < 18, RS 18-30, RS > 30) -- Needs special permission"
+     OncotypeDXreasonno_score_linked   = "Oncotype DX reason no score linked -- Needs special permission"
+     Oncotype_DX_year_of_test_report   = "Oncotype DX year of test report -- Needs special permission"
+     OncotypeDX_month_of_test_report   = "Oncotype DX month of test report -- Needs special permission"
+     OncotypeDXmonthssince_diagnosis   = "Oncotype DX months since diagnosis -- Needs special permission"
+     BilirubinPretreatmentTotalLabVa   = "Bilirubin Pretreatment Total Lab Value Recode (2018+)"
+     BilirubinPretreatmentUnitofMeas   = "Bilirubin Pretreatment Unit of Measure Recode (2018+)"
+     adi_strank2015                    = "2015 ADI State Ranking -- Needs special permission"
+     adi_natrank2015                   = "2015 ADI National Ranking -- Needs special permission"
+     adi_strank2020                    = "2020 ADI State Ranking -- Needs special permission"
+     adi_natrank2020                   = "2020 ADI National Ranking -- Needs special permission"
+     adi_strank2022                    = "2022 ADI State Ranking -- Needs special permission"
+     adi_natrank2022                   = "2022 ADI National Ranking -- Needs special permission"
+     ;
+
+run;
+
+proc contents data=SEER_in position;
+run;
+
+
+

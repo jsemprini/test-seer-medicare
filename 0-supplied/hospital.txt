@@ -1,0 +1,298 @@
+/*Published: 03/01/2021 */
+/**********************   COMMENTS   *************************************/
+/* IF YOU RECEIVED HOSPITAL FILES BEFORE MARCH 2021 THEN YOU WILL        */
+/* NEED A DIFFERENT INPUT STATEMENT. PLEASE CONTACT IMS VIA E-MAIL       */
+/* SEER-MEDICARE@IMSWEB.COM AND AN INPUT STATEMENT WILL BE SENT TO YOU.  */
+/*                                                                       */
+/*************************************************************************/
+
+*filename inout '/directory/hospital1998.txt';                            /*reading in an un-zipped file*/
+*filename inout pipe 'gunzip -c /directory/hospital2014.txt.gz';   /*reading in a zipped file*/
+*filename inout pipe 'gunzip -c /directory/hospital*.txt.gz';   /*using wildcard to match multiple files */
+options nocenter validvarname=upcase;
+
+data hospital;
+  infile inout lrecl=384 missover pad;
+  input @001  prov_num    $char6.
+        @007  prov3230    $char2.
+        @009  prov0000m   $char2.
+        @011  prov0000d   $char2.
+        @013  prov0000y   $char4.
+        @017  prov0005m   $char2.
+        @019  prov0005d   $char2.
+        @021  prov0005y   $char4.
+        @025  prov0010    $char1.
+        @026  prov2740m   $char2.
+        @028  prov2740d   $char2.
+        @030  prov2740y   $char4.
+        @034  prov3555    $char1.
+        @035  prov0075    $char2.
+        @037  prov0085    $char2.
+        @039  prov0500m   $char2.
+        @041  prov0500d   $char2.
+        @043  prov0500y   $char4.
+        @047  prov1670    $char1.
+        @048  prov1720    $char1.
+        @049  prov2045    $char1.
+        @050  prov1615m   $char2.
+        @052  prov1615d   $char2.
+        @054  prov1615y   $char4.
+        @058  prov0095    8.
+        @066  prov0100m   $char2.
+        @068  prov0100d   $char2.
+        @070  prov0100y   $char4.
+        @074  prov2885    $char2.
+        @076  fipstate    $char2.
+        @078  prov2700    $char2.
+        @080  prov2710    $char3.
+        @083  prov1725    $char2.
+        @085  prov0645    $char1.
+        @086  prov1810    $char1.
+        @087  prov1815    $char1.
+        @088  prov1820    $char1.
+        @089  prov1165    8.2
+        @097  prov0740    8.
+        @105  prov0755    8.
+        @113  prov2055    $char1.
+        @114  prov2090    $char1.
+        @115  prov2110    $char1.
+        @116  prov2140    $char1.
+        @117  prov2160    $char1.
+        @118  prov2175    $char1.
+        @119  prov2185    $char1.
+        @120  prov2190    $char1.
+        @121  prov2215    $char1.
+        @122  prov2245    $char1.
+        @123  prov2285    $char1.
+        @124  prov2300    $char1.
+        @125  prov2315    $char1.
+        @126  prov2350    $char1.
+        @127  prov2355    $char1.
+        @128  prov2440    $char1.
+        @129  prov2445    $char1.
+        @130  prov2475    $char1.
+        @131  prov0955    8.2
+        @139  prov1110    8.2
+        @147  prov1145    8.2
+        @155  prov2905    $char5.        /*zipcode - requires special permission*/
+        @160  f22m        $char2.
+        @162  f22d        $char2.
+        @164  f22y        $char4.
+        @168  f23m        $char2.
+        @170  f23d        $char2.
+        @172  f23y        $char4.
+        @176  f74         $char1.
+        @177  f24         8.
+        @185  f19         $char1.
+        @186  f19b        $char1.
+        @187  f30         $char1.
+        @188  f25         2.
+        @190  f26         2.
+        @192  f71         $char2.
+        @194  f77         $char2.
+        @196  f47         $char1.
+        @197  f29         $char1.
+        @198  f39         1.
+        @199  f38         $char1.
+        @200  f164        11.2
+        @211  f165        11.2
+        @222  f85         8.
+        @230  f78         8.
+        @238  f80         8.
+        @246  f91         8.
+        @254  f79         8.
+        @262  f82         8.
+        @270  f32         $char1.
+        @271  f107        8.
+        @279  f123        8.
+        @287  f143        8.
+        @295  f153        8.
+        @303  f163        8.
+        @311  f172        8.
+        @319  f175        8.
+        @327  f178        8.
+        @335  f31         $char1.
+        @336  S2_2104_100 $CHAR1.
+        @337  S2_2105_100 $CHAR1.
+        @338  S2_2600_100 $CHAR1.
+        @339  S2_2700_100 $CHAR1.
+        @340  YEAR        $char4.
+        @344  nci_cen_02  $char1.
+        @345  acosog_02   $char1.
+        @346  calgb_02    $char1.
+        @347  ccg_02      $char1.
+        @348  cog_02      $char1.
+        @349  ctsu_02     $char1.
+        @350  ecog_02     $char1.
+        @351  epp_02      $char1.
+        @352  gog_02      $char1.
+        @353  mda_02      $char1.
+        @354  ncctg_02    $char1.
+        @355  nsabp_02    $char1.
+        @356  pog_02      $char1.
+        @357  rtog_02     $char1.
+        @358  swog_02     $char1.
+        @359  nabtc_02    $char1.
+        @360  coop_cnt_02 $char2.
+        @362  acosog_05   $char1.
+        @363  acrin_05    $char1.
+        @364  calgb_05    $char1.
+        @365  ecog_05     $char1.
+        @366  gog_05      $char1.
+        @367  ncctg_05    $char1.
+        @368  nsabp_05    $char1.
+        @369  rtog_05     $char1.
+        @370  swog_05     $char1.
+        @371  coop_cnt_05 $char2.
+        @373  nci_cen_05  $char1.
+        @374  nci_cen_10  $char1.
+        @375  nci_cen_17  $char1.      /*added 4-2017*/
+        @376  coc_hosps   $char1.      /*added 4-2017*/
+        @377  seer_area   $char1.
+        @378  seer_area_2000 $char1.
+        @379  cah_var     $char1.
+        @380  cert_cahyr  $char4.
+        ;
+
+label
+  prov_num = 'Provider Number'
+  prov3230 = 'State Abbreviation'
+  prov0000m = 'Accreditation Effective Date (Month)'
+  prov0000d = 'Accreditation Effective Date (Day)'
+  prov0000y = 'Accreditation Effective Date (Year)'
+  prov0005m = 'Accreditation Expiration Date (Month)'
+  prov0005d = 'Accreditation Expiration Date (Day)'
+  prov0005y = 'Accreditation Expiration Date (Year)'
+  prov0010 = 'Accreditation Indicator'
+  prov2740m = 'Current Survey Date (Month)'
+  prov2740d = 'Current Survey Date (Day)'
+  prov2740y = 'Current Survey Date (Year)'
+  prov3555 = 'Ever non-accredited during survey period'
+  prov0075 = 'Category of provider/supplier'
+  prov0085 = 'Subtype of Provider'
+  prov0500m = 'Current FMS Survey Date (Month)'
+  prov0500d = 'Current FMS Survey Date (Day)'
+  prov0500y = 'Current FMS Survey Date (Year)'
+  prov1670 = 'Program Participation'
+  prov1720 = 'Record Type'
+  prov2045 = 'Skeleton Record Indicator'
+  prov1615m = 'Prior Change of Ownership (Month)'
+  prov1615d = 'Prior Change of Ownership (Day)'
+  prov1615y = 'Prior Change of Ownership (Year)'
+  prov0095 = 'Change of Ownership Counter'
+  prov0100m = 'Change of Ownership Date (Month)'
+  prov0100d = 'Change of Ownership Date (Day)'
+  prov0100y = 'Change of Ownership Date (Year)'
+  prov2885 = 'Type of Control'
+  fipstate = 'FIPS State Code'
+  prov2700 = 'SSA State Code'
+  prov2710 = 'State Region Code'
+  prov1725 = 'CMS Region Code'
+  prov0645 = 'Medical School Affiliation'
+  prov1810 = 'Resident Program Approved by AMA'
+  prov1815 = 'Resident Program Approved by AOA'
+  prov1820 = 'Resident Program Approved by Other'
+  prov1165 = 'Number of FT Residents'
+  prov0740 = 'Beds - Total'
+  prov0755 = 'Beds - Total Certified'
+  prov2055 = 'Acute Renal Dialysis'
+  prov2090 = 'Burn Care Unit'
+  prov2110 = 'Coronary Care Unit'
+  prov2140 = 'Emergency Services'
+  prov2160 = 'Home Care Services'
+  prov2175 = 'Hospice Services'
+  prov2185 = 'Intensive Care Unit'
+  prov2190 = 'Inpatient Surgical Services'
+  prov2215 = 'Long Term Care Unit'
+  prov2245 = 'Nuclear Medicine'
+  prov2285 = 'Open Heart Surgery Facility'
+  prov2300 = 'Operating Rooms'
+  prov2315 = 'Organ Transplant'
+  prov2350 = 'Outpatient Services'
+  prov2355 = 'Outpatient Surgery Unit'
+  prov2440 = 'Radiology (diagnostic)'
+  prov2445 = 'Radiology (therapeutic)'
+  prov2475 = 'Shock Trauma Unit'
+  prov0955 = 'Number of FT Licensed Pract/Vocat Nurses'
+  prov1110 = 'Number of Full-Time Equivalent Physicians Employed'
+  prov1145 = 'Number of FT Registered Nurses'
+  prov2905 = 'Zip Code'
+  f22m = 'Cost Reporting Period Begin Date (Month)'
+  f22d = 'Cost Reporting Period Begin Date (Day)'
+  f22y = 'Cost Reporting Period Begin Date (Year)'
+  f23m = 'Cost Reporting Period End Date (Month)'
+  f23d = 'Cost Reporting Period End Date (Day)'
+  f23y = 'Cost Reporting Period End Date (Year)'
+  f74 = 'Cost Report Status'
+  f24 = 'Number of Months in Reporting Period'
+  f19 = 'Title XVIII Hospital Payment System'
+  f19b= 'Title XIX Hospital Payment System'
+  f30 = 'Does This Facility Qualify for Disproportionate Share (DSH) payments?'
+  f25 = 'Type of Control'
+  f26 = 'Type of Facility'
+  f71 = 'SSA State Code'
+  f77 = 'CMS Region'
+  f47 = 'Does Hospital Qualify as a Rural Primary Hospital?'
+  f29 = 'Is Hospital Urban/Rural?'
+  f39 = 'Sole Community Hospital (SCH) Status'
+  f38 = 'Is This a Teaching Hospital or Affiliated With a Teaching Hospital?'
+  f164= 'Interns and Residents - Total Hospital'
+  f165= 'Interns and Residents - Total Facility'
+  f85 = 'Beds - Total'
+  f78 = 'Hospital Adults and Pediatric Beds'
+  f80 = 'CCU Beds'
+  f91 = 'Hospice Beds'
+  f79 = 'ICU Beds'
+  f82 = 'SICU Beds'
+  f32 = 'Transplant Center'
+  f107= 'Medicare Hospital Days'
+  f123= 'Medicaid Hospital Days'
+  f143= 'Total Adult and Pediatric Bed Days'
+  f153= 'Total Inpatient Days - Hospital'
+  f163= 'Total Observation Bed Days'
+  f172= 'Medicare Discharges - Total Hospital'
+  f175= 'Medicaid Discharges - Total Hospital'
+  f178= 'Total Discharges - All Patients - Hospital'
+  f31 = 'Is Hospital Classified as Referral Center?'
+  S2_2104_100 = 'Urban/Rural flag at beginning of Reporting Period'
+  S2_2105_100 = 'Urban/Rural flag at end of Reporting Period'
+  S2_2600_100 = 'Urban/Rural at Beginning of Report Period'
+  S2_2700_100 = 'Urban/Rural at End of Report Period'
+  Year= 'Year of the File'
+  nci_cen_02= 'NCI Designated Cancer Center as of 2002'
+  acosog_02= 'ACOSOG Co-operative Group 2002'
+  calgb_02 = 'CALGB Co-operative Group 2002'
+  ccg_02   = 'CCG Co-operative Group 2002'
+  cog_02   = 'COG Co-operative Group 2002'
+  ctsu_02  = 'CTSU Co-operative Group 2002'
+  ecog_02  = 'ECOG Co-operative Group 2002'
+  epp_02   = 'EPP Co-operative Group 2002'
+  gog_02   = 'GOG Co-operative Group 2002'
+  mda_02   = 'MDA Co-operative Group 2002'
+  ncctg_02 = 'NCCTG Co-operative Group 2002'
+  nsabp_02 = 'NSABP Co-operative Group 2002'
+  pog_02   = 'POG Co-operative Group 2002'
+  rtog_02  = 'RTOG Co-operative Group 2002'
+  swog_02  = 'SWOG Co-operative Group 2002'
+  nabtc_02 = 'NABTC Co-operative Group 2002'
+  coop_cnt_02= 'Co-operative Group Count as of 2002'
+  acosog_05= 'ACOSOG Co-operative Group 2005'
+  acrin_05 = 'ACRIN Co-operative Group 2005'
+  calgb_05 = 'CALGB Co-operative Group 2005'
+  ecog_05  = 'ECOG Co-operative Group 2005'
+  gog_05   = 'GOG Co-operative Group 2005'
+  ncctg_05 = 'NCCTG Co-operative Group 2005'
+  nsabp_05 = 'NSABP Co-operative Group 2005'
+  rtog_05  = 'RTOG Co-operative Group 2005'
+  swog_05  = 'SWOG Co-operative Group 2005'
+  coop_cnt_05= 'Co-operative Group Count as of 2005'
+  nci_cen_05= 'NCI Designated Cancer Center as of 2005'
+  nci_cen_10= 'NCI Designated Cancer Center as of 2010'
+  nci_cen_17= 'NCI Designated Cancer Center as of 2017'
+  coc_hosps = 'Accredited Hospital (Review done on 2/2017)'
+  seer_area = 'SEER Area Flag Prior to 2000'
+  seer_area_2000 = 'SEER Area Flag 2000+'
+  cah_var   = 'Critical Access Hospital Indicator'
+  cert_cahyr= 'Critical Access Hospital Year'
+   ;
+run;

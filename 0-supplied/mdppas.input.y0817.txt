@@ -1,0 +1,99 @@
+/*Published: 03/10/2025 */
+
+/**************************   COMMENTS   *******************************/
+/* THIS INPUT STATMENT IS FOR THE 2022 SEER-MEDICARE LINKAGE.          */
+/* IF YOU RECEIVED DME FILES BEFORE MARCH 2025 THEN YOU WILL           */
+/* NEED A DIFFERENT INPUT STATEMENT. PLEASE CONTACT IMS VIA E-MAIL AT  */
+/* SEER-MEDICARE@IMSWEB.COM AND AN INPUT STATEMENT WILL BE SENT TO YOU */
+/***********************************************************************/
+
+*filename mdppas '/directory/mdppas2017.txt';                     /*reading in an un-zipped file*/
+*filename mdppas pipe 'gunzip -c /directory/md_ppas2017.txt.gz';   /*reading in a zipped file*/
+*filename mdppas pipe 'gunzip -c /directory/md_ppas*.txt.gz';    /*using wildcard to match multiple files */
+
+options nocenter validvarname=upcase;
+
+data mdppas;
+  infile mdppas lrecl=655 missover pad;
+  input @001   NPI                              $char10.  /*  Encrypted  */
+        @091   SEX                              $char1.
+        @092   BIRTH_YR                         $char4.
+        @100   SPEC_BROAD                       1.
+        @101   SPEC_PRIM_1                      $char2.
+        @103   SPEC_PRIM_1_NAME                 $char38.
+        @141   SPEC_PRIM_2                      $char2.
+        @143   SPEC_PRIM_2_NAME                 $char38.
+        @181   SPEC_SOURCE                      1.
+        @182   SPEC_SOURCE_HOSP                 1.
+        @183   POS_OFFICE                       PERCENT12.8
+        @195   POS_INPAT                        PERCENT12.8
+        @207   POS_OPD                          PERCENT12.8
+        @219   POS_ER                           PERCENT12.8
+        @231   POS_NURSING                      PERCENT12.8
+        @243   POS_ASC                          PERCENT12.8
+        @255   POS_RESID                        PERCENT12.8
+        @267   POS_OTHER                        PERCENT12.8
+        @279   STATE                            $char2.
+        @281   STATE_MULTI                      1.
+        @282   CBSA_TYPE                        1.
+        @283   CBSA_CD                          $char5.
+        @288   CBSA_NAME                        $char50.
+        @338   CBSA_MULTI                       1.
+        @339   NPI_SRVC_LINES                   15.
+        @354   NPI_ALLOWED_AMT                  15.2
+        @369   NPI_UNQ_BENES                    15.
+        @384   TIN1                             $char10.   /*  Encrypted to 10 characters  */
+        @463   TIN1_SRVC_MONTH                  $char12.
+        @475   TIN1_SRVC_LINES                  15.
+        @490   TIN1_ALLOWED_AMT                 15.2
+        @505   TIN1_UNQ_BENES                   15.
+        @520   TIN2                             $char10.   /*  Encrypted to 10 characters  */
+        @599   TIN2_SRVC_MONTH                  $char12.
+        @611   TIN2_SRVC_LINES                  15.
+        @626   TIN2_ALLOWED_AMT                 15.2
+        @641   TIN2_UNQ_BENES                   15.
+   ;
+   label
+         NPI                    = "National Provider Identifier"       /*****Encrypted*****/
+         SEX                              = "Provider sex"
+         BIRTH_YR                         = "Provider birth year"
+         SPEC_BROAD                       = "Specialty broad category"
+         SPEC_PRIM_1                      = "Specialty primary 1 code"
+         SPEC_PRIM_1_NAME                 = "Specialty primary specialty 1 name"
+         SPEC_PRIM_2                      = "Specialty primary specialty 2 code"
+         SPEC_PRIM_2_NAME                 = "Specialty primary specialty 2 name"
+         SPEC_SOURCE                      = "Specialty source data (1=PECOS, 2=Claims)"
+         SPEC_SOURCE_HOSP                 = "Specialty source data for hospitalist designation (1=PECOS, 2=Claims)"
+         POS_OFFICE                       = "% of line items delivered in office"
+         POS_INPAT                        = "% of line items delivered in inpatient hospital"
+         POS_OPD                          = "% of line items delivered in hospital outpatient department (OPD)"
+         POS_ER                           = "% of line items delivered in emergency room (ER)"
+         POS_NURSING                      = "% of line items delivered in nursing facility/skilled nursing facility"
+         POS_ASC                          = "% of line items delivered in ambulatory surgery center (ASC)"
+         POS_RESID                        = "% of line items delivered in patient residence"
+         POS_OTHER                        = "% of line items delivered in other place of services"
+         STATE                            = "Provider state"
+         STATE_MULTI                      = "Provider multiple state indicator"
+         CBSA_TYPE                        = "Provider core-based statistical area (type)"
+         CBSA_CD                          = "Provider core-based statistical area (code)"
+         CBSA_NAME                        = "Provider core-based statistical area (name)"
+         CBSA_MULTI                       = "Provider multiple CBSA"
+         NPI_SRVC_LINES                   = "Provider total number of service lines"
+         NPI_ALLOWED_AMT                  = "Provider total allowed charges"
+         NPI_UNQ_BENES                    = "Provider total number of unique beneficiaries"
+         TIN1                             = "Tax identification number 1"
+         TIN1_SRVC_MONTH                  = "TIN1 monthly indicator"  /* Encrypted  */
+         TIN1_SRVC_LINES                  = "TIN1 total number of service lines"
+         TIN1_ALLOWED_AMT                 = "TIN1 total allowed charges"
+         TIN1_UNQ_BENES                   = "TIN1 total number of unique beneficiaries"
+         TIN2                             = "Tax identification number 2"  /* Encrypted  */
+         TIN2_SRVC_MONTH                  = "TIN2 monthly indicator"
+         TIN2_SRVC_LINES                  = "TIN2 total number of service lines"
+         TIN2_ALLOWED_AMT                 = "TIN2 total allowed charges"
+         TIN2_UNQ_BENES                   = "TIN2 total number of unique beneficiaries"
+     ;
+run;
+
+proc contents data=mdppas position;
+run;
+

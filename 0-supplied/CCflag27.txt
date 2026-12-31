@@ -1,0 +1,202 @@
+/* Published: 03/10/2025 */
+
+/**************************   COMMENTS   *******************************/
+/* THIS INPUT STATMENT IS FOR THE 2020+ SEER-MEDICARE LINKAGE.         */
+/* IF YOU RECEIVED CC SUMMARY FILES BEFORE MARCH 2025 THEN YOU WILL    */
+/* NEED A DIFFERENT INPUT STATEMENT. PLEASE CONTACT IMS VIA E-MAIL AT  */
+/* SEER-MEDICARE@IMSWEB.COM AND AN INPUT STATEMENT WILL BE SENT TO YOU */
+/***********************************************************************/
+
+/***************   IMPORTANT PROGRAMMING NOTES   ***********************/
+/* This version has the long SAS version 8 variable names.             */
+/* If you are using PC SAS to read in these files you will have to     */
+/* un-zip the files first and use the un-zipped filename statement,    */
+/* rather than using the zipped files and statement.                   */
+/***********************************************************************/
+
+*filename CCflag27 '/directory/mbsf.cc.summary.2019.txt';                   /* reading in an un-zipped file */
+*filename CCflag27 pipe 'gunzip -c /directory/mbsf.cc.summary.2019.txt.gz'; /* reading in a zipped file */
+*filename CCflag27 pipe 'gunzip -c /directory/mbsf.cc.summary.*.txt.gz';  /* using wildcard to match multiple files */
+
+options nocenter validvarname=upcase;
+
+data CCflag27;
+  infile CCflag27 lrecl=292 missover pad;
+  input
+        @001 patient_id                       $char15. /* Patient ID (for either Cancer or Non-Cancer Patients) */
+        @016 BENE_ENROLLMT_REF_YR             4.
+        @020 ENRL_SRC                         $char3.
+        @023 AMI                              1.
+        @024 AMI_MID                          1.
+        @025 AMI_EVER                         $char8.  /*  YYMMDD8  */
+        @033 ALZH                             1.
+        @034 ALZH_MID                         1.
+        @035 ALZH_EVER                        $char8.  /*  YYMMDD8  */
+        @043 ALZH_DEMEN                       1.
+        @044 ALZH_DEMEN_MID                   1.
+        @045 ALZH_DEMEN_EVER                  $char8.  /*  YYMMDD8  */
+        @053 ATRIAL_FIB                       1.
+        @054 ATRIAL_FIB_MID                   1.
+        @055 ATRIAL_FIB_EVER                  $char8.  /*  YYMMDD8  */
+        @063 CATARACT                         1.
+        @064 CATARACT_MID                     1.
+        @065 CATARACT_EVER                    $char8.  /*  YYMMDD8  */
+        @073 CHRONICKIDNEY                    1.
+        @074 CHRONICKIDNEY_MID                1.
+        @075 CHRONICKIDNEY_EVER               $char8.  /*  YYMMDD8  */
+        @083 COPD                             1.
+        @084 COPD_MID                         1.
+        @085 COPD_EVER                        $char8.  /*  YYMMDD8  */
+        @093 CHF                              1.
+        @094 CHF_MID                          1.
+        @095 CHF_EVER                         $char8.  /*  YYMMDD8  */
+        @103 DIABETES                         1.
+        @104 DIABETES_MID                     1.
+        @105 DIABETES_EVER                    $char8.  /*  YYMMDD8  */
+        @113 GLAUCOMA                         1.
+        @114 GLAUCOMA_MID                     1.
+        @115 GLAUCOMA_EVER                    $char8.  /*  YYMMDD8  */
+        @123 HIP_FRACTURE                     1.
+        @124 HIP_FRACTURE_MID                 1.
+        @125 HIP_FRACTURE_EVER                $char8.  /*  YYMMDD8  */
+        @133 ISCHEMICHEART                    1.
+        @134 ISCHEMICHEART_MID                1.
+        @135 ISCHEMICHEART_EVER               $char8.  /*  YYMMDD8  */
+        @143 DEPRESSION                       1.
+        @144 DEPRESSION_MID                   1.
+        @145 DEPRESSION_EVER                  $char8.  /*  YYMMDD8  */
+        @153 OSTEOPOROSIS                     1.
+        @154 OSTEOPOROSIS_MID                 1.
+        @155 OSTEOPOROSIS_EVER                $char8.  /*  YYMMDD8  */
+        @163 RA_OA                            1.
+        @164 RA_OA_MID                        1.
+        @165 RA_OA_EVER                       $char8.  /*  YYMMDD8  */
+        @173 STROKE_TIA                       1.
+        @174 STROKE_TIA_MID                   1.
+        @175 STROKE_TIA_EVER                  $char8.  /*  YYMMDD8  */
+        @183 CANCER_BREAST                    1.
+        @184 CANCER_BREAST_MID                1.
+        @185 CANCER_BREAST_EVER               $char8.  /*  YYMMDD8  */
+        @193 CANCER_COLORECTAL                1.
+        @194 CANCER_COLORECTAL_MID            1.
+        @195 CANCER_COLORECTAL_EVER           $char8.  /*  YYMMDD8  */
+        @203 CANCER_PROSTATE                  1.
+        @204 CANCER_PROSTATE_MID              1.
+        @205 CANCER_PROSTATE_EVER             $char8.  /*  YYMMDD8  */
+        @213 CANCER_LUNG                      1.
+        @214 CANCER_LUNG_MID                  1.
+        @215 CANCER_LUNG_EVER                 $char8.  /*  YYMMDD8  */
+        @223 CANCER_ENDOMETRIAL               1.
+        @224 CANCER_ENDOMETRIAL_MID           1.
+        @225 CANCER_ENDOMETRIAL_EVER          $char8.  /*  YYMMDD8  */
+        @233 ANEMIA                           1.
+        @234 ANEMIA_MID                       1.
+        @235 ANEMIA_EVER                      $char8.  /*  YYMMDD8  */
+        @243 ASTHMA                           1.
+        @244 ASTHMA_MID                       1.
+        @245 ASTHMA_EVER                      $char8.  /*  YYMMDD8  */
+        @253 HYPERL                           1.
+        @254 HYPERL_MID                       1.
+        @255 HYPERL_EVER                      $char8.  /*  YYMMDD8  */
+        @263 HYPERP                           1.
+        @264 HYPERP_MID                       1.
+        @265 HYPERP_EVER                      $char8.  /*  YYMMDD8  */
+        @273 HYPERT                           1.
+        @274 HYPERT_MID                       1.
+        @275 HYPERT_EVER                      $char8.  /*  YYMMDD8  */
+        @283 HYPOTH                           1.
+        @284 HYPOTH_MID                       1.
+        @285 HYPOTH_EVER                      $char8.  /*  YYMMDD8  */
+    ;
+
+  label
+        BENE_ENROLLMT_REF_YR             = "Beneficiary Enrollment Reference Year"
+        ENRL_SRC                         = "Enrollment Source"
+        AMI                              = "Acute Myocardial Infarction End-of-Year Flag"
+        AMI_MID                          = "Acute Myocardial Infarction Mid-Year Flag"
+        AMI_EVER                         = "First Occurrence of Acute Myocardial Infarction"
+        ALZH                             = "Alzheimer's Disease End-of-Year Flag"
+        ALZH_MID                         = "Alzheimer's Disease Mid-Year Flag"
+        ALZH_EVER                        = "First Occurrence of Alzheimer's Disease"
+        ALZH_DEMEN                       = "Alzheimer's Disease and Rltd Disorders or Senile Dementia EOY Flag"
+        ALZH_DEMEN_MID                   = "Alzheimer's Disease and Rltd Disorders or Senile Dementia Mid-Year Flag"
+        ALZH_DEMEN_EVER                  = "1st Occrrnce of Alzheimer's Dsease and Rltd Disorders or Senile Dementia"
+        ATRIAL_FIB                       = "Atrial Fibrillation End-of-Year Flag"
+        ATRIAL_FIB_MID                   = "Atrial Fibrillation Mid-Year Flag"
+        ATRIAL_FIB_EVER                  = "First Occurrence of Atrial Fibrillation"
+        CATARACT                         = "Cataract End-of-Year Flag"
+        CATARACT_MID                     = "Cataract Mid-Year Flag"
+        CATARACT_EVER                    = "First Occurrence of Cataract"
+        CHRONICKIDNEY                    = "Chronic Kidney Disease End-of-Year Flag"
+        CHRONICKIDNEY_MID                = "Chronic Kidney Disease Mid-Year Flag"
+        CHRONICKIDNEY_EVER               = "First Occurrence of Chronic Kidney Disease"
+        COPD                             = "Chronic Obstructive Pulmonary Disease End-of-Year Flag"
+        COPD_MID                         = "Chronic Obstructive Pulmonary Disease Mid-Year Flag"
+        COPD_EVER                        = "First Occurrence of Chronic Obstructive Pulmonary Disease"
+        CHF                              = "Heart Failure End-of-Year Flag"
+        CHF_MID                          = "Heart Failure Mid-Year Flag"
+        CHF_EVER                         = "First Occurrence of Heart Failure"
+        DIABETES                         = "Diabetes End-of-Year Flag"
+        DIABETES_MID                     = "Diabetes Mid-Year Flag"
+        DIABETES_EVER                    = "First Occurrence of Diabetes"
+        GLAUCOMA                         = "Glaucoma End-of-Year Flag"
+        GLAUCOMA_MID                     = "Glaucoma Mid-Year Flag"
+        GLAUCOMA_EVER                    = "First Occurrence of Glaucoma"
+        HIP_FRACTURE                     = "Hip/Pelvic Fracture End-of-Year Flag"
+        HIP_FRACTURE_MID                 = "Hip/Pelvic Fracture Mid-Year Flag"
+        HIP_FRACTURE_EVER                = "First Occurrence of Hip/Pelvic Fracture"
+        ISCHEMICHEART                    = "Ischemic Heart Disease End-of-Year Flag"
+        ISCHEMICHEART_MID                = "Ischemic Heart Disease Mid-Year Flag"
+        ISCHEMICHEART_EVER               = "First Occurrence of Ischemic Heart Disease"
+        DEPRESSION                       = "Depression End-of-Year Flag"
+        DEPRESSION_MID                   = "Depression Mid-Year Flag"
+        DEPRESSION_EVER                  = "First Occurrence of Depression"
+        OSTEOPOROSIS                     = "Osteoporosis End-of-Year Flag"
+        OSTEOPOROSIS_MID                 = "Osteoporosis Mid-Year Flag"
+        OSTEOPOROSIS_EVER                = "First Occurrence of Osteoporosis"
+        RA_OA                            = "Rheumatoid Arthritis / Osteoarthritis End-of-Year Flag"
+        RA_OA_MID                        = "Rheumatoid Arthritis / Osteoarthritis Mid-Year Flag"
+        RA_OA_EVER                       = "First Occurrence of Rheumatoid Arthritis / Osteoarthritis"
+        STROKE_TIA                       = "Stroke / Transient Ischemic Attack End-of-Year Flag"
+        STROKE_TIA_MID                   = "Stroke / Transient Ischemic Attack Mid-Year Flag"
+        STROKE_TIA_EVER                  = "First Occurrence of Stroke / Transient Ischemic Attack"
+        CANCER_BREAST                    = "Breast Cancer End-of-Year Flag"
+        CANCER_BREAST_MID                = "Breast Cancer Mid-Year Flag"
+        CANCER_BREAST_EVER               = "First Occurrence of Breast Cancer"
+        CANCER_COLORECTAL                = "Colorectal Cancer End-of-Year Flag"
+        CANCER_COLORECTAL_MID            = "Colorectal Cancer Mid-Year Flag"
+        CANCER_COLORECTAL_EVER           = "First Occurrence of Colorectal Cancer"
+        CANCER_PROSTATE                  = "Prostate Cancer End-of-Year Flag"
+        CANCER_PROSTATE_MID              = "Prostate Cancer Mid-Year Flag"
+        CANCER_PROSTATE_EVER             = "First Occurrence of Prostate Cancer"
+        CANCER_LUNG                      = "Lung Cancer End-of-Year Flag"
+        CANCER_LUNG_MID                  = "Lung Cancer Mid-Year Flag"
+        CANCER_LUNG_EVER                 = "First Occurrence of Lung Cancer"
+        CANCER_ENDOMETRIAL               = "Endometrial Cancer End-of-Year Flag"
+        CANCER_ENDOMETRIAL_MID           = "Endometrial Cancer Mid-Year Flag"
+        CANCER_ENDOMETRIAL_EVER          = "First Occurrence of Endometrial Cancer"
+        ANEMIA                           = "Anemia End Year Flag"
+        ANEMIA_MID                       = "Anemia Mid Year Flag"
+        ANEMIA_EVER                      = "Anemia First Ever Occurrence Date"
+        ASTHMA                           = "Asthma End Year Flag"
+        ASTHMA_MID                       = "Asthma Mid Year Flag"
+        ASTHMA_EVER                      = "Asthma First Ever Occurrence Date"
+        HYPERL                           = "Hyperlipidemia End Year Flag"
+        HYPERL_MID                       = "Hyperlipidemia Mid Year Flag"
+        HYPERL_EVER                      = "Hyperlipidemia First Ever Occurrence Date"
+        HYPERP                           = "Benign Prostatic Hyperplasia End Year Flag"
+        HYPERP_MID                       = "Benign Prostatic Hyperplasia Mid Year Flag"
+        HYPERP_EVER                      = "Benign Prostatic Hyperplasia First Ever Occurrence Date"
+        HYPERT                           = "Hypertension End Year Flag"
+        HYPERT_MID                       = "Hypertension Mid Year Flag"
+        HYPERT_EVER                      = "Hypertension First Ever Occurrence Date"
+        HYPOTH                           = "Acquired Hypothyroidism End Year Flag"
+        HYPOTH_MID                       = "Acquired Hypothyroidism Mid Year Flag"
+        HYPOTH_EVER                      = "Acquired Hypothyroidism First Ever Occurrence Date"
+    ;
+
+run;
+
+proc contents data=CCflag27 position;
+run;
+
